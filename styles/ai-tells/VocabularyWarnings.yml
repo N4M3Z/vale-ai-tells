@@ -1,0 +1,20 @@
+---
+# Vale 3.18 reports zero alerts in seven cached text files and zero in 999
+# Markdown sources. Core hits outside the port include the surname "Garner"
+# (12800-sweep-free-alloc.md) and the noun "showcase" (1824-crates.io-default-ranking.md).
+# The new terms can still have literal senses in other collections.
+extends: existence
+message: "AI vocabulary: '%s'. Use a specific verb or adjective. Keep the term when it has a literal sense."
+level: warning
+ignorecase: true
+tokens:
+  # The tagged vocabulary rule owns showcase as a present-tense verb.
+  - showcased
+  # The case gate keeps the surname Garner out.
+  - '(?-i:garner(?:s|ed|ing)?)'
+  - bolstered
+  # The adjective-noun rule owns the attributive use.
+  - 'multifaceted(?=[.!?;:,]|\s+(?:and|or)\b|$)'
+  # PromotionalPuffery and ParticipialPadding own the named phrases.
+  - '(?<!underscoring its )enduring(?!\s+(?:legacy|impact)\b)'
+  - unwavering

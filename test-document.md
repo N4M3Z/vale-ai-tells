@@ -3524,3 +3524,28 @@ lubricant.
 The film uses no solvent.
 
 The engineer must implement a change to the schedule.
+
+## Core style ports
+
+Editors need not merely a title but a date for each source.
+
+The account is not a cache. It is a ledger of imports.
+
+This is not about speed; it is about key length.
+
+The proposal showcased the results.
+
+The request may garner more votes.
+
+The update bolstered the claim.
+
+The problem is multifaceted.
+
+The equipment uses an enduring seal.
+
+The technician was unwavering in her support.
+
+We embrace an essential part of each ecosystem.
+
+Check **nipples**, **gaskets**, and
+**washers** before assembly.

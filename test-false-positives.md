@@ -1715,3 +1715,25 @@ Choose the smallest number of plugs this panel uses
 No spare sockets are available.
 
 Implement the hook in a local module.
+
+## Core style controls
+
+The latch is not a hinge. It connects the plates.
+
+The crews did not just test. They repaired the loose clamp.
+
+Garner measured the beam.
+
+The museum has a glass showcase.
+
+The ecosystem needs this essential nutrient.
+
+Match **red** with **green** after running `echo **sample**`.
+
+- **Copper** goes in first.
+- **Zinc** goes in next.
+- **Tin** goes in last.
+
+```markdown
+The example has **one**, **two**, and **three** markers.
+```

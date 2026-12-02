@@ -1,0 +1,20 @@
+---
+# Vale 3.18 reports 55 alerts in seven cached text files and 29 in 999 Markdown
+# sources. Examples include "not just disk I/O but potentially also network
+# I/O" (14386-zip-package-archives.md) and "is not a hard to imagine concept.
+# It is the deeper requirement" (44253-generic-array-sizes.md). A real
+# distinction can use either form. An arbitrary negative predicate followed
+# by a pronoun and a copula does not establish a contrast.
+extends: existence
+message: "AI negative parallelism: '%s'. State the second claim directly or keep both when they convey separate facts."
+level: warning
+scope: paragraph
+ignorecase: true
+nonword: true
+tokens:
+  # ContrastiveFormulas covers the standard "not only" and causal forms.
+  - '\bnot\s+(?:just|merely|simply)\s+[^.!?;:]{1,60}?\s+but\b'
+  # A full copula in the reply and a repeated kind of complement identify the
+  # reveal. ContrastiveFormulas covers the contracted reply and plural recast.
+  - '\b(?:is|was)\s+not\s+(?:(?:just|only|merely|simply)\s+)?(?:a|an|the)\s+[\w-]+(?:\s+[\w-]+){0,4}[.,;:]\s+(?:it|this|that)\s+(?:is|was)\s+(?:a|an|the)\s+[\w-]+'
+  - '\b(?:is|was)\s+not\s+(?:(?:just|only|merely|simply)\s+)?about\s+[\w-]+(?:\s+[\w-]+){0,4}[.,;:]\s+(?:it|this|that)\s+(?:is|was)\s+about\s+[\w-]+'
