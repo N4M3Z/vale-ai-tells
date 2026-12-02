@@ -73,6 +73,7 @@ cosplay
 cosplaying
 dasel
 dedup
+deslop
 docstrings
 doctest
 doesn

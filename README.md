@@ -367,6 +367,19 @@ Fixing these now...
 Running vale again... No issues found.
 ```
 
+## Agent skills
+
+- The [setup skill](plugins/ai-tells/skills/setup/SKILL.md) checks each draft path and prose in generated files.
+- The [draft skill](plugins/ai-tells/skills/draft/SKILL.md) helps writers keep project terms and state the conditions readers need.
+- The [deslop skill](plugins/ai-tells/skills/deslop/SKILL.md) uses an edit log and an independent check of each change.
+
+The local Claude Code installation succeeded. The `claude plugin validate` command lists `ai-tells:setup`, `ai-tells:draft`, and `ai-tells:deslop`. Codex installation is untested.
+
+| Agent | Add the marketplace | Install the plugin |
+| --- | --- | --- |
+| Claude Code | `claude plugin marketplace add N4M3Z/vale-ai-tells` | `claude plugin install ai-tells@vale-ai-tells` |
+| Codex | `codex plugin marketplace add N4M3Z/vale-ai-tells` | `codex plugin add ai-tells@vale-ai-tells` |
+
 ## Customization
 
 Disable specific rules:

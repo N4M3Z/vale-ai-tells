@@ -1,0 +1,11 @@
+{
+  "name": "ai-tells",
+  "version": "0.1.0",
+  "description": "Set up Vale, draft technical prose and check that each rewrite preserves the facts.",
+  "author": {
+    "name": "N4M3Z"
+  },
+  "repository": "https://github.com/N4M3Z/vale-ai-tells",
+  "license": "MIT",
+  "keywords": ["vale", "technical-writing", "prose"]
+}
