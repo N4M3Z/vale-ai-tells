@@ -1,8 +1,17 @@
 ---
+# Vale 3.18, seven cached text files and 884 Markdown sources: 235 removed, 0 added. All 60 sampled alerts mark long prose pairs.
+# Examples: pairs that start “All the optimizations implemented in GCC” and “In this case, it means.” See go-blog.txt:2271 and :2549.
+# A clipped reply after a long setup still counts. A hard line break can
+# split a long pair and leave the warning in place.
+# A parallel pair can escape when both sentences exceed twelve words, even if they differ by one word.
 extends: existence
 message: "AI staccato: '%s'. Combine these clipped parallel sentences or vary the structure."
 level: error
 nonword: true
+# Measure the whole base match. An exception cannot restart the token
+# from a later capitalized word or lose a brief reply after a long setup.
+exceptions:
+  - '^(?:[^.!?\s]+ +){12}[^.!?]+\. (?:[^.!?\s]+ +){12}'
 tokens:
   # === Parallel pairs (any verb — the structure is the tell) ===
 

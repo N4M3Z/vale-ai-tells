@@ -1696,3 +1696,22 @@ The service keeps two days' worth of logs.
 The founder's net worth fell with the stock.
 
 The survey measures self-worth on a five-point scale.
+
+## Round 3 fixtures
+
+The mount uses a tmpfs that root owns.
+
+The two rails above support the cover.
+
+The sixth page lists the names of the volunteers who will staff the desks. That sheet does not contain the names of the people who will work outside.
+
+Pass --dry-run to the exporter.
+
+The gauge accepts no
+more than three scales.
+
+Choose the smallest number of plugs this panel uses
+
+No spare sockets are available.
+
+Implement the hook in a local module.

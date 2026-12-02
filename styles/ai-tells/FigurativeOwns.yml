@@ -1,4 +1,9 @@
 ---
+# The exception can hide figurative ownership in “The project root owns the config files.”
+# Vale 3.18, seven cached text files and 884 Markdown sources: 0 removed, 0 added.
+# The filesystem exception can hide “owns” when it means approval authority.
+# Coordinated objects and filesystem nouns outside the exception can match.
+# The filesystem exception can also hide ownership by a syntax tree root.
 extends: existence
 message: "AI ownership metaphor: '%s'. Say which file defines it or which tool writes it. Disable this rule for concurrency or memory prose."
 level: error
@@ -58,18 +63,20 @@ exceptions:
   - "(?i)patents?"
   - "(?i)licen[cs]es?"
   - "(?i)\\brights\\b"
+# Literal file ownership needs an explicit filesystem principal. A group
+# alone is insufficient. Some compounds and coordinated objects can match.
 tokens:
   # --- Possession: a determiner-led object owned by a mechanism ("vendir
   # owns that directory," "git owns the commit," "one rule owns the
   # phrase"). An optional modifier word sits between the determiner and the
   # object.
-  - "\\bown(?:s|ing) (?:a|an|the|this|that|its|their|each|every) (?:[a-z]+ )?[a-z]+"
+  - "\\b(?!(?<=\\b(?:root|(?:the|a|an|this|that|each|every|its|their) (?:service )?user|(?:uid|gid) [0-9]+) )owns (?:a|an|the|this|that|its|their|each|every) (?:[a-z]+ )?(?:files?|director(?:y|ies)|folders?|symlinks?|inodes?|mounts?|tmpfs)\\b(?=\\s*(?:[,.;!?]|$)|\\s+(?:where|which|that|under|in|on|at|for|before|after)\\b))own(?:s|ing) (?:a|an|the|this|that|its|their|each|every) (?:[a-z]+ )?[a-z]+"
 
   # --- The object fronted: a relative clause with the owner after its
   # table ("the table it owns," "the columns each stage owns," "the
   # directory that vendir owns"). The lookahead refuses a following object,
   # which the possession token above reads instead.
-  - "\\b(?:the|a|an|each|every|its|their|this|that|these|those|which|what|whatever) (?:[a-z]+ )?[a-z]+ (?:it|they|each [a-z]+|every [a-z]+|this [a-z]+|that [a-z]+|the [a-z]+|a [a-z]+|an [a-z]+|no [a-z]+|which|who) (?:(?!(?:its|their|our|your|my|his|her)\\b)[a-z]+ )?owns?\\b(?! (?:a|an|the|its|their|this|that|no|one|two|three|several|many|some|all|every|each|zero|[a-z]+s)\\b)"
+  - "\\b(?:the|a|an|each|every|its|their|this|that|these|those|which|what|whatever) (?!(?:[a-z]+ )?(?:files?|director(?:y|ies)|folders?|symlinks?|inodes?|mounts?|tmpfs) (?:that |which )?(?:root|(?:the|a|an|this|that|each|every|its|their) (?:service )?user|(?:uid|gid) [0-9]+) owns?\\b)(?:[a-z]+ )?[a-z]+ (?:it|they|each [a-z]+|every [a-z]+|this [a-z]+|that [a-z]+|the [a-z]+|a [a-z]+|an [a-z]+|no [a-z]+|which|who) (?:(?!(?:its|their|our|your|my|his|her)\\b)[a-z]+ )?owns?\\b(?! (?:a|an|the|its|their|this|that|no|one|two|three|several|many|some|all|every|each|zero|[a-z]+s)\\b)"
 
   # --- The counted or bare-plural object, and the owned question ("it
   # owns three tables," "the pass owns one table," "the grading pass owns

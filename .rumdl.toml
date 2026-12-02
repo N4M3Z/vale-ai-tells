@@ -12,6 +12,15 @@ exclude = [".git", ".vale", "tmp"]
 [per-file-ignores]
 ".github/pull_request_template.md" = ["MD041"]
 
+# These fixtures test prose that starts inside a fence or an HTML block,
+# so their first line must not be a heading.
+"test-experimental-fenced-sentences-control.md" = ["MD041"]
+"test-experimental-long-fence.md" = ["MD041"]
+"test-experimental-long-fence-quote.md" = ["MD041"]
+
+# This fixture tests list continuations indented by four spaces.
+"test-experimental-review-list-transitions.md" = ["MD077"]
+
 [MD003]
 style = "atx"
 

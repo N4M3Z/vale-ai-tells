@@ -185,7 +185,7 @@ run = "vale --output=ai-tells-agent.tmpl --glob='!{LICENSE,CHANGELOG.md,test-*.m
 # RuleMessage View (styles/config/views/RuleMessage.yml) to select the field.
 [tasks.lint-messages]
 description = "Lint each rule's own message field with the ai-tells style"
-run = "vale --config=.vale-messages.ini --output=ai-tells-agent.tmpl styles/ai-tells styles/ai-tells-commits styles/ai-tells-experimental"
+run = "vale --config=.vale-messages.ini --output=ai-tells-agent.tmpl styles/ai-tells styles/ai-tells-commits styles/ai-tells-experimental styles/ai-tells-opt-in"
 
 # The lint-toml and lint-mise gates come from the vendored task files,
 # alongside lint-yaml, lint-markdown, lint-config, lint-spelling, and the
@@ -260,6 +260,7 @@ run = [
   "mise run test-fires",
   "mise run test-commit-past-tense",
   "mise run test-clean",
+  "mise run test-rule-lines",
 ]
 
 # Assert the tell corpus fires a healthy volume of errors under the test gate.
@@ -303,7 +304,7 @@ printf 'StylesPath = %s/styles\nMinAlertLevel = error\n[*]\nBasedOnStyles = ai-t
 fail=0
 check() {
   printf '%s\n' "$2" > "$subj"
-  hits=$(vale --config="$cfg" --output=JSON "$subj" | grep -c 'CommitPastTense' || true)
+  hits=$(vale --no-global --config="$cfg" --output=JSON "$subj" | grep -c 'CommitPastTense' || true)
   if [[ "$1" == fire && "$hits" -eq 0 ]]; then echo "FAIL (expected fire): $2"; fail=1
   elif [[ "$1" == clean && "$hits" -ne 0 ]]; then echo "FAIL (expected clean): $2"; fail=1
   else echo "ok ($1): $2"; fi
@@ -356,7 +357,7 @@ cp -r styles/config/templates pkg/ai-tells/styles/config/
 (cd pkg && zip -r ../ai-tells.zip ai-tells)
 (cd styles && zip -r ../ai-tells-commits.zip ai-tells-commits)
 mkdir -p pkg/ai-tells-experimental/styles
-cp -r styles/ai-tells-experimental pkg/ai-tells-experimental/styles/
+cp -r styles/ai-tells-experimental styles/ai-tells-opt-in pkg/ai-tells-experimental/styles/
 rsync -a --exclude='vocabularies/' --exclude='views/' --exclude='templates/' styles/config/ pkg/ai-tells-experimental/styles/config/
 (cd pkg && zip -r ../ai-tells-experimental.zip ai-tells-experimental)
 echo "Built ai-tells.zip, ai-tells-commits.zip, ai-tells-experimental.zip"
@@ -554,3 +555,12 @@ mise run update-release-notes "$version"
 repo=$(gh repo view --json nameWithOwner -q .nameWithOwner)
 echo "Done! https://github.com/${repo}/releases/tag/$version"
 '''
+
+# Supply the pre-change styles through VALE_AI_TELLS_BASE_STYLES when ../base/styles is absent.
+[tasks.test-rule-lines]
+description = "Check fixture rules and source lines"
+run = "bash tools/test-rule-lines.sh"
+
+[tasks.test-experimental]
+description = "Check experimental fixture rules and source lines"
+depends = ["test-rule-lines"]

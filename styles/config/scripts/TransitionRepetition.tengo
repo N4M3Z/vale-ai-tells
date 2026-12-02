@@ -2,6 +2,17 @@ text := import("text")
 
 matches := []
 
+// Keep the full diagnostic range and quote a short example in the message.
+short_message := func(example) {
+    excerpt := text.re_find(`[^\r\n]{1,60}`, text.trim_space(example), 1)
+    quote := excerpt[0][0].text
+    if len(quote) < len(text.trim_space(example)) { quote += "…" }
+    // Vale formats the message with Sprintf, so a literal percent sign must be doubled.
+    quote = text.replace(quote, "%", "%%", -1)
+    return "AI repeated transition: '" + quote + "'. Vary transition phrases in this section."
+}
+
+
 // Formal transition phrases to track.
 transitions := [
     "in addition",
@@ -26,17 +37,201 @@ transitions := [
     "essentially"
 ]
 
-// Split document into sections by markdown headings.
-sections := text.re_split(`(?m)^#{1,6}\s+[^\n]+\n`, scope)
 
-for section in sections {
-    section = text.trim_space(section)
-    if section == "" {
+// Mask opaque source without moving its offsets or line breaks.
+blank_spans := func(source, spans) {
+    parts := []
+    cursor := 0
+    for span in spans {
+        parts = append(parts, source[cursor:span.begin])
+        masked := text.re_find(`[^\r\n]+`, source[span.begin:span.end], -1)
+        if masked != undefined {
+            start := span.begin
+            for hit in masked {
+                from := span.begin + hit[0].begin
+                to := span.begin + hit[0].end
+                parts = append(parts, source[start:from], text.repeat(" ", to - from))
+                start = to
+            }
+            parts = append(parts, source[start:span.end])
+        } else {
+            parts = append(parts, source[span.begin:span.end])
+        }
+        cursor = span.end
+    }
+    return text.join(append(parts, source[cursor:]), "")
+}
+
+// A shorter run of backticks inside a long fence is part of the example.
+// Keep the existing mask for ordinary three-backtick examples.
+long_fence_spans := func(source) {
+    spans := []
+    if !text.contains(source, "````") { return spans }
+    markers := text.re_find(`(?m)^([ \t]*(?:>[ \t]*)*)(?:[-+*][ \t]+|[0-9]+[.)][ \t]+)?(\x60{3,})([^\r\n]*)\r?$`, source, -1)
+    if markers == undefined { return spans }
+    opening := undefined
+    for marker in markers {
+        whole := marker[0]
+        prefix := marker[1].text
+        run := marker[2].text
+        suffix := marker[3].text
+        quote := text.re_replace(`[ \t]`, prefix, "")
+        if opening != undefined && quote != opening.quote {
+            continue
+        }
+        if opening == undefined {
+            if !text.contains(suffix, "\x60") {
+                opening = {begin: whole.begin, size: len(run), quote: quote}
+            }
+        } else if len(run) >= opening.size && text.trim_space(suffix) == "" {
+            if opening.size > 3 || len(run) > 3 {
+                spans = append(spans, {begin: opening.begin, end: whole.end})
+            }
+            opening = undefined
+        }
+    }
+    return spans
+}
+
+html_probe := text.re_replace(`(?s)<!--.*?-->`, scope, "")
+is_html := text.re_match(`(?i)\A\s*<(?:!doctype\s+html\b|html\b|body\b)`, html_probe)
+
+// Scan tags in order so an attribute cannot supply a heading.
+// This closed class does not render its contents as document markup:
+// script, style, template, textarea, title, iframe, noscript, noembed,
+// noframes, xmp, plaintext, and comments. Templates can nest.
+scan_html := func(source) {
+    // An unquoted value includes slashes. Only a separate slash can close a tag.
+    space := `[\t\n\f\r ]`
+    attrs := `(?:` + space + `+[^\t\n\f\r />"'=<]+(?:` + space + `*=` + space + `*(?:"[^"]*"|'[^']*'|[^\t\n\f\r >"'=<>]+))?)*` + space + `*`
+    tag_end := attrs + `/?>`
+    markup := `(?is)<!--(?:-?>|.*?(?:--!?>|\z))|</?[a-z][a-z0-9.:-]*` + tag_end
+    raw := `^(?:script|style|textarea|title|iframe|noscript|noembed|noframes|xmp|plaintext)$`
+    svg_integration := `^(?:foreignobject|desc|title)$`
+    math_text := `^(?:mi|mo|mn|ms|mtext)$`
+    // An HTML start tag can end a foreign context without an explicit close.
+    html_breakout := `^(?:b|big|blockquote|body|br|center|code|dd|div|dl|dt|em|embed|h[1-6]|head|hr|i|img|li|listing|menu|meta|nobr|ol|p|pre|ruby|s|small|span|strong|strike|sub|sup|table|tt|u|ul|var)$`
+    spans := []
+    headings := []
+    contexts := []
+    heading := undefined
+    depth := 0
+    start := 0
+    cursor := 0
+    for cursor < len(source) {
+        tokens := text.re_find(markup, source[cursor:], 1)
+        if tokens == undefined { break }
+        token := tokens[0]
+        hit := {begin: cursor + token[0].begin, end: cursor + token[0].end}
+        cursor = hit.end
+        comment := text.has_prefix(token[0].text, "<!--")
+        if comment {
+            if depth == 0 { spans = append(spans, hit) }
+            continue
+        }
+        tag := text.re_find(`(?i)^<(/?)([a-z][a-z0-9.:-]*)` + attrs + `(/?)>$`, token[0].text, 1)[0]
+        name := text.to_lower(tag[2].text)
+        closing := tag[1].text == "/"
+        foreign := ""
+        if len(contexts) > 0 { foreign = contexts[len(contexts) - 1].mode }
+        if closing {
+            for j := len(contexts) - 1; j >= 0; j-- {
+                if contexts[j].name == name {
+                    contexts = contexts[:j]
+                    break
+                }
+            }
+        } else {
+            if foreign != "" && text.re_match(html_breakout, name) {
+                for len(contexts) > 0 && contexts[len(contexts) - 1].mode != "" {
+                    contexts = contexts[:len(contexts) - 1]
+                }
+                foreign = ""
+            }
+            if foreign == "" && (name == "svg" || name == "math") { foreign = name }
+            self_closing := tag[3].text == "/" && foreign != ""
+            if text.re_match(raw, name) {
+                if !self_closing {
+                    if name == "plaintext" {
+                        cursor = len(source)
+                    } else {
+                        endings := text.re_find("(?is)</" + name + tag_end, source[cursor:], 1)
+                        if endings == undefined { cursor = len(source) } else { cursor += endings[0][0].end }
+                    }
+                    hit.end = cursor
+                }
+                if depth == 0 { spans = append(spans, hit) }
+                continue
+            }
+            if !self_closing {
+                mode := foreign
+                integration := (foreign == "svg" && text.re_match(svg_integration, name)) ||
+                    (foreign == "math" && text.re_match(math_text, name))
+                if foreign == "math" && name == "annotation-xml" {
+                    integration = text.re_match(`(?i)[\t\n\f\r ]encoding\s*=\s*(?:"(?:text/html|application/xhtml\+xml)"|'(?:text/html|application/xhtml\+xml)'|(?:text/html|application/xhtml\+xml)(?:[\t\n\f\r >]))`, token[0].text)
+                }
+                if integration { mode = "" }
+                if name == "svg" || name == "math" || integration {
+                    contexts = append(contexts, {name: name, mode: mode})
+                }
+            }
+            if self_closing { continue }
+        }
+        if name == "template" {
+            if closing {
+                if depth > 0 {
+                    depth -= 1
+                    if depth == 0 { spans = append(spans, {begin: start, end: hit.end}) }
+                }
+            } else {
+                if depth == 0 { start = hit.begin }
+                depth += 1
+            }
+        } else if depth == 0 && text.re_match(`^h[1-6]$`, name) {
+            if !closing {
+                heading = {begin: hit.begin, end: hit.end, name: name}
+            } else if heading != undefined && heading.name == name {
+                headings = append(headings, {begin: heading.begin, end: hit.end})
+                heading = undefined
+            }
+        }
+    }
+    if depth > 0 { spans = append(spans, {begin: start, end: len(source)}) }
+    return {opaque: spans, headings: headings}
+}
+
+prose_scope := scope
+headings := []
+if is_html {
+    html := scan_html(scope)
+    prose_scope = blank_spans(scope, html.opaque)
+    headings = html.headings
+} else {
+    prose_scope = blank_spans(scope, long_fence_spans(scope))
+    found := text.re_find(`(?m)^#{1,6}\s+[^\n]+\n`, prose_scope, -1)
+    if found != undefined {
+        for hit in found { headings = append(headings, hit[0]) }
+    }
+}
+
+sections := []
+section_start := 0
+for heading in headings {
+    sections = append(sections, {begin: section_start, end: heading.begin})
+    section_start = heading.end
+}
+sections = append(sections, {begin: section_start, end: len(scope)})
+
+for span in sections {
+    section := text.trim_space(scope[span.begin:span.end])
+    clean := text.trim_space(prose_scope[span.begin:span.end])
+    if clean == "" {
         continue
     }
+    if !is_html {
+        clean = text.re_replace(`(?s)\x60{3}.*?\x60{3}`, clean, "")
+    }
 
-    // Strip code blocks and HTML comments.
-    clean := text.re_replace("(?s)```.*?```", section, "")
     clean = text.re_replace("(?s)<!--.*?-->", clean, "")
     // Strip the markup an MDX or HTML document puts between paragraphs:
     // MDX comments and expression lines, import and export statements, a
@@ -56,18 +251,19 @@ for section in sections {
     }
 
     // Count occurrences of each transition using word-boundary regex.
-    has_repetition := false
+    repeated := ""
     for t in transitions {
         found := text.re_find(`\b` + t + `\b`, clean_lower, -1)
         count := 0
         if found != undefined { count = len(found) }
         if count >= 3 {
-            has_repetition = true
+            first := found[0][0]
+            repeated = clean[first.begin:first.end]
             break
         }
     }
 
-    if has_repetition {
+    if repeated != "" {
         // Flag the entire section.
         start := text.index(scope, section)
         if start < 0 {
@@ -77,6 +273,6 @@ for section in sections {
         if end > len(scope) {
             end = len(scope)
         }
-        matches = append(matches, {begin: start, end: end})
+        matches = append(matches, {begin: start, end: end, message: short_message(repeated)})
     }
 }

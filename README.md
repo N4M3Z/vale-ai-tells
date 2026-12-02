@@ -34,7 +34,15 @@ vale sync
 
 The bare `ai-tells` name works because [Vale's package catalog](https://vale.sh/explorer) lists the style and points that name at the latest release. Use a release URL instead to pin a version. The `ai-tells-commits` style is not in the catalog, so it installs by URL either way.
 
-The `ai-tells-experimental` structural rules install as a separate opt-in package with their own steps, described in [EXPERIMENTAL.md](EXPERIMENTAL.md). The `.vale.ini` at the root of this repository is a development setup that turns on every style at once, so build your own configuration from the install snippet rather than from that file.
+The `ai-tells-experimental` structural rules install as a separate opt-in package with their own steps, described in [EXPERIMENTAL.md](EXPERIMENTAL.md). Use the install snippet for your project. The root `.vale.ini` enables the development checks. Enable optional warnings by name.
+
+### InterfaceNarration
+
+`InterfaceNarration` marks short descriptions of what a control displays or does. The experimental package includes the rule. Add this line to the file section where you want the warning.
+
+```ini
+ai-tells-opt-in.InterfaceNarration = YES
+```
 
 ## Linting commit messages
 
@@ -159,7 +167,7 @@ This package contains 137 rule files covering different categories of AI tells. 
 | `AnthropomorphicAdjectives` | Character grades applied to a mechanism: a default that is "benign," a test that is "brittle," a heap target that is "noisy," a timeout that is "generous," a cache that "stays healthy," a claim that is "honest about its limits." `AnthropomorphicJustification` reads the merit verbs; this reads the adjectives, which a documentation-corpus census found to be a class of their own. An attributive token gated on a determiner, refusing the heads that take the adjective literally (a person, a tumor, a tip, a room), and a predicative token gated on a copula, with "honest" only there since `EnforcementMetaphors` reads the honest count and the check that keeps something honest. "Naive," "aggressive," "conservative," "expensive," "fragile," "greedy," "smart," "graceful," "elegant," and "happy" measured out as the corpora's own vocabulary or as other rules' words. The six kept match fourteen times across the pre-LLM corpora ("generous upper limit," "noisy heap target," "brittle workarounds," "benign snippet"), each the figure, flagged on the maintainer's call. Disable the rule for medical or community writing. |
 | `AbstractionSubject` | The anaphoric abstraction subject, the prior sentence compressed into an abstract noun with a demonstrative on it and that noun made the subject of a comment: "That asymmetry is the point," "This inversion buys the reverse lookup," "That gap is where the second read happens," "This separation is deliberate," "That symmetry is not an accident," "This coupling is the price." The plain form names the thing and says what it does ("The reverse lookup costs one read"). `Metacommentary` keeps the bare "matters" verdict and the "means" spelling, and `PointVerdict` keeps "the point" as the verdict noun; this rule takes the abstraction noun ahead of any other verb of comment and ahead of the copula. A passive after the copula stays quiet as docs English ("That constraint is enforced by the database"), so does a measurement ("That gap is 4 bytes"), and lowercase "that" never fires because in the pre-LLM corpora it always opens a clause. The kept tokens match three times across the Go and Python standard libraries, each the construction itself. |
 | `AffirmativeFormulas` | Revelation patterns: "Here's the thing," "And that's the beauty of it," "Let that sink in," etc. |
-| `CataphoricForecasting` | Numbered lead-ins that announce a count of items and then enumerate them: "Three pillars support this strategy," "Four user journeys define the experience," "Here are the four options," "There are three reasons this matters," etc. Anchored to a sentence-initial capitalized cardinal, so mid-sentence counts ("all three files," "about five minutes") stay clean. The forecasting-verb token can fire on a literal count subject ("Four wheels drive the axle") and a few scaffold nouns have literal senses ("Three levers control the press"); disable the rule for mechanical or hardware writing. Vale cannot confirm a list actually follows, so sentence-initial position is the proxy for the adjacency. Also the bare sentence- or heading-initial count with no curated noun or verb ("The three axes," "Eight repos seed the list," title-case "Three Layers Guard an EDA") and the folksy proportion ("three of every four runs," "nine times out of ten"). Temporal openers ("Three years ago," "The two weeks of onboarding") stay clean, but a plain count subject fires ("Five people attended") and so does a cardinal-led proper noun ("Three Mile Island"); disable per-file where counts are data or add project exceptions. |
+| `CataphoricForecasting` | Numbered lead-ins that announce a count of items and then enumerate them: "Three pillars support this strategy," "Four user journeys define the experience," "Here are the four options," "There are three reasons this matters," etc. Anchored to a sentence-initial capitalized cardinal, so mid-sentence counts ("all three files," "about five minutes") stay clean. The forecasting-verb token can fire on a literal count subject ("Four wheels drive the axle") and a few scaffold nouns have literal senses ("Three levers control the press"); disable the rule for mechanical or hardware writing. Vale cannot confirm a list actually follows, so sentence-initial position is the proxy for the adjacency. Also the bare sentence- or heading-initial count with no curated noun or verb ("The three axes," "Eight repos seed the list," title-case "Three Layers Guard an EDA") and the folksy proportion ("three of every four runs," "nine times out of ten"). Temporal openers ("Three years ago," "The two weeks of onboarding") stay clean, but a plain count subject fires ("Five people attended") and so does a cardinal-led proper noun ("Three Mile Island"); disable per-file where counts are data or add project exceptions. A short definite count with a reference marked by “above” can stay clean. |
 | `ClosingPleasantries` | Sign-off language: "I hope this helps," "Feel free to ask," "Don't hesitate to reach out," etc. |
 | `ColloquialAssessments` | Knowing-tone verdicts: "the joke lands," "really lands," "X is the move," "that's the move," "what really matters," "all that matters," and the folksy usefulness grade "handy for," "comes in handy." |
 | `ColonUsage` | A capitalized word after a colon, the "Label: Sentence" construction ("The takeaway: Always test."). Replaces `Google.Colons`, which also lints heading text and flags the title half of "Appendix A: Glossary"; headings are exempt here. Acronyms, the pronoun "I," quotations, and clock times stay clean. Vale strips markup before matching, so run-in bold labels ("**Example:** Like this.") still flag; disable the rule where that convention is established. |
@@ -172,7 +180,7 @@ This package contains 137 rule files covering different categories of AI tells. 
 | `CoordinatedReveal` | The reveal by quantifier, the "not X, it's Y" pivot with the negation deleted: a claim stated once, then ", and" and the same claim again with a totality word doing the turn. "That join reverses, and a chunk maps back to every blob that contains it," "append-only, and a blob's bytes never change," "and only the sweeper," "and nothing else has it," "each caller that reads them." |
 | `DefensiveHedges` | Preemptive concessions: "This may seem X, but..." "Admittedly, X, but..." "At first glance," etc. |
 | `DespiteChallenges` | The "despite challenges" dismissal formula: "despite these challenges," "while challenges remain," "challenges notwithstanding," etc. |
-| `DoubleHyphen` | A literal double hyphen, the ASCII stand-in AI types when it cannot produce an em dash. Split from `EmDashUsage` so the fix can differ: backtick it as a CLI flag or literal, or use a real em dash character for punctuation. |
+| `DoubleHyphen` | Double hyphens used as punctuation. A long option with an internal separator, such as `--no-verify`, stays clean at a whitespace boundary. |
 | `EmDashUsage` | Em-dashes, which AI uses excessively |
 | `EmphaticCopula` | Italicized copula verbs, determiners, and intensifiers for manufactured profundity |
 | `EmptyPadding` | Empty modifiers before a noun the noun does not need: "various stakeholders," "respective roles," "given task," "particular concerns," etc. Sequence-based (modifier plus noun), so it casts a wide net and flags literal uses too ("various reasons," "a certain amount"). Deliberately broad; suppress per-section or disable where the literal sense is common. "Named" moved to `NamedAdjective`, which gates it on the definite determiner and keeps "a named pipe" quiet. |
@@ -362,6 +370,23 @@ BasedOnStyles = ai-tells
 ai-tells.HedgingPhrases = error
 ```
 
+### HTML sources
+
+Set `IgnoredClasses` before the file sections in `.vale.ini`. Use the class names that mark terminal output or code in your HTML.
+
+```ini
+IgnoredClasses = terminal, code-sample
+
+[*.html]
+BasedOnStyles = ai-tells
+```
+
+Vale skips those elements for rules that read parsed prose. Experimental scripts that read raw text can still see those elements.
+
+Extract reader-facing text from scripts or JSON into a Markdown file. Keep each sentence in its original paragraph. For a top-level description, run `jq -r '.description' settings.json > text.md`.
+
+`NegatedObject` can miss a phrase when a soft line break separates `uses no` from its object. Keep the phrase on one source line.
+
 ### Copying HeadingTitleCase into your own style
 
 The experimental [HeadingTitleCase rule](EXPERIMENTAL.md#headingtitlecase) needs more per-project tuning than any other rule in the package, and most of its settings only live in the rule file itself. Word-level exceptions (product names in your headings) work through the project vocabulary, as [EXPERIMENTAL.md](EXPERIMENTAL.md#headingtitlecase) describes. Everything else sits in fields that `.vale.ini` can't override: the built-in exceptions list and the ordinal prefix pattern that recognizes labels like `Section 1:` and `Appendix A`. And `vale sync` overwrites packaged styles on every run. Edits to the synced copy don't survive.
@@ -471,6 +496,10 @@ mise run lint       # ryl, rumdl, biome, cspell, vale, tombi, mise fmt, editorco
 mise run test       # fixture guard: tells fire, subjects smoke-test, false positives stay clean
 mise run check      # lint and test together
 ```
+
+The rule and line guard requires the pre-change styles from commit `6ee2742`.
+Set `VALE_AI_TELLS_BASE_STYLES` to the baseline `styles/` directory before running `mise run test`.
+The export uses `../base/styles` if available. CI checks out the pinned baseline.
 
 Most of the toolchain and the tasks that run it arrive from [`repotools`](https://github.com/tbhb/repotools) as a vendored payload: [vendir.yml](vendir.yml) names the tag, [vendir.lock.yml](vendir.lock.yml) records the commit it resolved to, and `vendir sync` writes the tool pins to `.config/mise/conf.d/` and the shared tasks to `.repotools/tasks/`. [mise.toml](mise.toml) holds what is specific to this repository and overrides any shared pin by name. Each configuration locks its downloads by digest beside itself, in [mise.lock](mise.lock) and `.config/mise/mise.lock`, so a contributor and CI run the same binaries. `mise run repotools:check-toolchain` measures the installed tools against those lockfiles, and `mise run repotools:check-vendored` catches a vendored file edited in place or a sync nobody committed. Both fail rather than warn. Every gate runs without a container runtime.
 

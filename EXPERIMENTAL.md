@@ -5,7 +5,7 @@
 <!-- vale ai-tells-experimental.VocabularySwap = NO -->
 The `ai-tells-experimental` style contains script-based rules that use Tengo to detect structural patterns beyond Vale's regular expression rules. These rules analyze document-level properties like sentence-length distribution and paragraph uniformity.
 
-All experimental rules default to `warning` level. Releases publish them as a separate `ai-tells-experimental.zip` artifact (which includes the `config/scripts/` directory the Tengo rules need). Download it and unzip into your `StylesPath`, then opt in:
+The experimental rules use `warning` level. Releases publish them as a separate `ai-tells-experimental.zip` artifact (which includes the `config/scripts/` directory the Tengo rules need). Download it and unzip into your `StylesPath`, then opt in:
 
 ```ini
 [*.md]
@@ -27,6 +27,15 @@ Research sources identified these patterns, but they appeared under "Known patte
 <!-- vale Google.Headings = NO -->
 
 The density and variance rules below run as Tengo scripts over the raw document, because a sentence-level scope cannot see a section. Each script strips fenced code, HTML comments, list items, and table rows before measuring, and, since the MDX fix, the markup an MDX or HTML document puts between paragraphs: JSX and HTML tags with their attributes, MDX expression lines and comments, `import` and `export` statements, and a frontmatter block. Left in place, a component tag read as the first word of the sentence after it, so a page built from repeated `<Callout>` blocks tripped `SentenceStartRepetition` on the tag rather than the prose, and a self-closing `<Image />` line on its own entered the paragraph-split scripts as a paragraph. The `test-mdx.md` fixture holds that page and the test gate raises every raw-scope rule to error over it. The fixture keeps a `.md` extension because Vale parses `.mdx` through the external `mdx2vast` tool, which the pinned toolchain lacks. The scripts read the raw text whatever the extension. To lint your own MDX, install `mdx2vast` where Vale can find it and bind the style with `[*.{md,mdx}]` rather than `[*.md]`.
+
+ParagraphLengthVariance and TransitionRepetition use visible headings in documents that start with an HTML document marker.
+They ignore comments and the contents of `template`, `script`, `style`, `textarea`, `title`, `iframe`, `noscript`, `noembed`, `noframes`, `xmp`, and `plaintext`.
+The scripts treat a raw-text tag with a self-closing marker as empty. This covers `title` and `style` inside `svg`.
+The scripts assume scripting is on when they scan `noscript`.
+A double-escaped `script` element can still affect the section counts.
+For backtick fences longer than three characters, the closing run must be at least as long as the opening run.
+The closing run must also have the same block quote depth.
+Four-space-indented backtick runs can hide the prose between them.
 
 ### SentenceLengthVariance
 
@@ -140,6 +149,20 @@ Detects documents that avoid contractions almost entirely despite using informal
 5. Requires at least 8 total contractible forms for a useful sample size
 6. Flags when the contraction ratio (contractions / total) falls below 0.10
 
+### InterfaceNarration
+
+Marks a short sentence that describes the immediate effect of a control. For example, “A tile opens with its commands.”
+
+The experimental zip includes this rule in `ai-tells-opt-in`. Selecting `ai-tells-experimental` leaves it off. Add this line to the file section where you want the warning.
+
+```ini
+[*.md]
+BasedOnStyles = ai-tells, ai-tells-experimental
+ai-tells-opt-in.InterfaceNarration = YES
+```
+
+Keep instructions and details that the reader needs. The rule matched zero times in seven cached text files and 884 Markdown sources. These sources contain few interface instructions. A short instruction or destination can still convey a fact.
+
 ### AverageSentenceLength
 
 A metric-based rule (YAML only, without a script) that flags documents where the average sentence length exceeds 25 words.
@@ -173,7 +196,7 @@ A metric-based rule that flags documents where more than 30% of words have 3+ sy
 
 ### HeadingTitleCase
 
-A capitalization rule that flags markdown headings using Title Case instead of sentence case.
+Checks Markdown headings for title case. An identifier with capitals and digits, such as `CRC_32`, can stay uppercase.
 
 **Research basis:**
 
