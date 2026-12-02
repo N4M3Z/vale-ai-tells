@@ -1,0 +1,14 @@
+---
+# Vale 3.29: 0 text alerts, 0 Markdown alerts on the cached corpus.
+# Fixture hits: “a tmpfs that root owns” and “owns the cache directory”
+# (test-experimental-warning-tier.md:1 and :3).
+# Keep the base spans and resource exceptions for literal filesystem owners.
+extends: existence
+message: "AI ownership metaphor: '%s'. Keep this wording if it describes filesystem permissions."
+level: warning
+nonword: true
+ignorecase: true
+exceptions: ["(?i)locks?", "(?i)mutex(?:es)?", "(?i)stacks?", "(?i)memory", "(?i)threads?", "(?i)workers?", "(?i)goroutines?", "(?i)process(?:es)?", "(?i)slots?", "(?i)slices?", "(?i)maps?", "(?i)buffers?", "(?i)handles?", "(?i)pointers?", "(?i)connections?", "(?i)sockets?", "(?i)descriptors?", "(?i)\\bfds?\\b", "(?i)resources?", "(?i)pages?", "(?i)arenas?", "(?i)semaphores?", "(?i)channels?", "(?i)copyrights?", "(?i)trademarks?", "(?i)patents?", "(?i)licen[cs]es?", "(?i)\\brights\\b"]
+tokens:
+  - "\\b(?=(?<=\\b(?:root|(?:the|a|an|this|that|each|every|its|their) (?:service )?user|(?:uid|gid) [0-9]+) )owns (?:a|an|the|this|that|its|their|each|every) (?:[a-z]+ )?(?:files?|director(?:y|ies)|folders?|symlinks?|inodes?|mounts?|tmpfs)\\b(?=\\s*(?:[,.;!?]|$)|\\s+(?:where|which|that|under|in|on|at|for|before|after)\\b))own(?:s|ing) (?:a|an|the|this|that|its|their|each|every) (?:[a-z]+ )?[a-z]+"
+  - "\\b(?:the|a|an|each|every|its|their|this|that|these|those|which|what|whatever) (?=(?:[a-z]+ )?(?:files?|director(?:y|ies)|folders?|symlinks?|inodes?|mounts?|tmpfs) (?:that |which )?(?:root|(?:the|a|an|this|that|each|every|its|their) (?:service )?user|(?:uid|gid) [0-9]+) owns?\\b)(?:[a-z]+ )?[a-z]+ (?:it|they|each [a-z]+|every [a-z]+|this [a-z]+|that [a-z]+|the [a-z]+|a [a-z]+|an [a-z]+|no [a-z]+|which|who) (?:(?!(?:its|their|our|your|my|his|her)\\b)[a-z]+ )?owns?\\b(?! (?:a|an|the|its|their|this|that|no|one|two|three|several|many|some|all|every|each|zero|[a-z]+s)\\b)"

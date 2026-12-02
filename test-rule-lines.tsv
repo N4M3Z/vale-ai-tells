@@ -110,3 +110,12 @@ fire	test-experimental-opaque-svg-self-closing-title.html	ai-tells-experimental.
 fire	test-experimental-opaque-svg-self-closing-title.html	ai-tells-experimental.TransitionRepetition	1	1
 fire	test-experimental-opaque-textarea-attribute-slash.html	ai-tells-experimental.ParagraphLengthVariance	1	1
 fire	test-experimental-opaque-textarea-attribute-slash.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-warning-tier.md	ai-tells.FigurativeOwnsFilesystem	3	3
+fire	test-experimental-warning-tier.md	ai-tells.FigurativeOwnsFilesystem	5	5
+fire	test-experimental-warning-tier.md	ai-tells.FormalRegisterHook	7	7
+fire	test-experimental-warning-tier.md	ai-tells.CataphoricForecastingAbove	9	9
+fire	test-experimental-warning-tier.md	ai-tells.DoubleHyphenOption	11	11
+quiet	test-experimental-warning-tier.md	ai-tells.DoubleHyphenOption	13	13
+fire	test-experimental-warning-tier.md	ai-tells-opt-in.DocumentNarration	15	15
+fire	test-experimental-warning-tier.md	ai-tells.NegatedObjectSoftWrap	17	18
+quiet	test-experimental-warning-tier.md	ai-tells.NegatedObjectSoftWrap	20	20

@@ -1,0 +1,13 @@
+---
+# Vale 3.29: 0 text alerts, 0 Markdown alerts on the cached corpus.
+# Fixture hits: “Implement a hook in the parser module” (test-experimental-warning-tier.md:5)
+# and “Implement the hook in a local module” (test-false-positives.md:1717).
+# Use the same verb boundaries as FormalRegister.
+extends: existence
+message: "AI formalism: '%s'. Keep this verb if you mean adding a hook to software."
+level: warning
+ignorecase: true
+tokens:
+  - "implement(?=[ \\t]+(?:a|an|the)[ \\t]+hook\\b[ \\t]+in[ \\t]+(?:a|an|the)[ \\t]+(?:[\\w-]+[ \\t]+)?(?:script|file|module|plugin|function|class)\\b)"
+  - "implements(?=[ \\t]+(?:a|an|the)[ \\t]+hook\\b[ \\t]+in[ \\t]+(?:a|an|the)[ \\t]+(?:[\\w-]+[ \\t]+)?(?:script|file|module|plugin|function|class)\\b)"
+  - "implementing(?=[ \\t]+(?:a|an|the)[ \\t]+hook\\b[ \\t]+in[ \\t]+(?:a|an|the)[ \\t]+(?:[\\w-]+[ \\t]+)?(?:script|file|module|plugin|function|class)\\b)"

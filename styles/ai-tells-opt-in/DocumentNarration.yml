@@ -1,0 +1,13 @@
+---
+# Vale 3.29: 224 text alerts, 30 Markdown alerts on the cached corpus.
+# Examples: “This diagram shows” (go-blog.txt:5447)
+# and “This document explains” (go-proposal.txt:1789).
+# Enable this warning by name in a Vale file section.
+extends: existence
+message: "AI document narration: '%s'. Keep this wording if the reader needs help finding the content."
+level: warning
+nonword: true
+ignorecase: true
+tokens:
+  - "(?:^|(?<=[.!?]\\s))(?:the|this|that|each|every|a|an)\\s+(?:guide|document|page|section|chapter|appendix|table|figure|diagram|scene|tile|row)(?:\\s+(?:below|above|that follows))?\\s+(?:is|has|lists|shows|explains)\\b"
+  - "(?:^|(?<=[.!?]\\s))how to (?:read|use|navigate) (?:this|the) (?:guide|document|page|section|chapter)\\b"

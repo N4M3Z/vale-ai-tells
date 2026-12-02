@@ -36,6 +36,22 @@ The bare `ai-tells` name works because [Vale's package catalog](https://vale.sh/
 
 The `ai-tells-experimental` structural rules install as a separate opt-in package with their own steps, described in [EXPERIMENTAL.md](EXPERIMENTAL.md). Use the install snippet for your project. The root `.vale.ini` enables the development checks. Enable optional warnings by name.
 
+### Warning tier
+
+An error marks a tell in each reading, and a warning marks text that also permits a literal reading.
+Set `MinAlertLevel = error` to see errors only.
+
+The core style includes warnings for literal file ownership, software hooks, numbered references,
+unformatted command options, and negations that cross a soft line break.
+Vale 3.17 and 3.18 can put a command option warning on an earlier double hyphen in a long Markdown list.
+
+The experimental package also supplies `DocumentNarration`. To check for text that describes a document
+or its parts, add this line to the file section:
+
+```ini
+ai-tells-opt-in.DocumentNarration = YES
+```
+
 ### InterfaceNarration
 
 `InterfaceNarration` marks short descriptions of what a control displays or does. The experimental package includes the rule. Add this line to the file section where you want the warning.
