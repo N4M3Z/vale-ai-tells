@@ -96,7 +96,7 @@ jobs:
       - name: Check out the fixture baseline
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: 6ee2742f3d8ad2064ab707e3e830a14cbc305862
+          ref: f87f3a6410a3c0c35304c197b336686c3c980d04
           path: .test-baseline
           sparse-checkout: styles
           persist-credentials: false

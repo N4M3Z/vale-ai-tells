@@ -530,7 +530,7 @@ mise run test       # fixture guard: tells fire, subjects smoke-test, false posi
 mise run check      # lint and test together
 ```
 
-The rule and line guard requires the pre-change styles from commit `6ee2742`.
+The rule and line guard requires the pre-change styles from commit `f87f3a6`.
 Set `VALE_AI_TELLS_BASE_STYLES` to the baseline `styles/` directory before running `mise run test`.
 The export uses `../base/styles` if available. CI checks out the pinned baseline.
 
