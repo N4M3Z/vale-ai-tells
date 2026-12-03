@@ -33,9 +33,10 @@ They ignore comments and the contents of `template`, `script`, `style`, `textare
 The scripts treat a raw-text tag with a self-closing marker as empty. This covers `title` and `style` inside `svg`.
 The scripts assume scripting is on when they scan `noscript`.
 A double-escaped `script` element can still affect the section counts.
-For backtick fences longer than three characters, the closing run must be at least as long as the opening run.
+A backtick fence of four or more characters closes only at a run of the same length or longer.
 The closing run must also have the same block quote depth.
-Four-space-indented backtick runs can hide the prose between them.
+A backtick run indented by four spaces is code. The scripts mask only its indented block.
+A fence that starts on a list item ends with that item.
 
 ### SentenceLengthVariance
 
@@ -151,7 +152,7 @@ Detects documents that avoid contractions almost entirely despite using informal
 
 ### InterfaceNarration
 
-Marks a short sentence that describes the immediate effect of a control. For example, “A tile opens with its commands.”
+Marks a short sentence that describes the immediate effect of a control, such as “A tile opens with its commands.”
 
 The experimental zip includes this rule in `ai-tells-opt-in`. Selecting `ai-tells-experimental` leaves it off. Add this line to the file section where you want the warning.
 

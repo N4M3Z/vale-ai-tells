@@ -31,7 +31,7 @@ A commit message meets this through `DoubleHyphen`. One that puts a command-line
 
 Recognize HTML fragments and use block tags to mark paragraphs. Add a check that compares each pair of source layouts.
 
-- `fragment.html`: an `<article>` with three `<h2>` and `<p>` pairs on separate lines. The paragraphs read “For example, use the tray.”, “For example, use the hook.”, and “For example, use the box.” Each section uses the transition once.
+- `fragment.html`: an `<article>` with three `<h2>` and `<p>` pairs on separate lines. The paragraphs read `For example, use the tray.`, `For example, use the hook.`, and `For example, use the box.` Each section uses the transition once.
 - `script.html`: an `<article>` with a `<script>` that contains `// For example, lift. For example, fold. For example, lock.`. The only visible paragraph reads “Record the date.”
 - `tight.html` and `spaced.html`: an HTML body, one heading and four identical `<p>` elements. The tight source uses one newline between elements. The spaced source uses two.
 

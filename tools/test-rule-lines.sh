@@ -93,7 +93,7 @@ while IFS= read -r selector; do
     while IFS= read -r line || [[ -n "$line" ]]; do
       if [[ "$line" == "StylesPath = "* ]]; then continue; fi
       if [[ "$line" =~ ^ai-tells-opt-in\.([[:alnum:]_-]+)[[:space:]]*=[[:space:]]*YES$ ]] &&
-         [[ ! -f "$styles/ai-tells-opt-in/${BASH_REMATCH[1]}.yml" ]]; then
+        [[ ! -f "$styles/ai-tells-opt-in/${BASH_REMATCH[1]}.yml" ]]; then
         continue
       fi
       printf '%s\n' "$line"
