@@ -16,6 +16,7 @@ script: |
   list_label := -1
   fence := ""
   fence_quote := 0
+  fence_item_indent := 0
   html_end := ""
   indented := false
   python_names := "annotate|annotations|args|base|bases|builtins|cached|call|ceil|classcell|closure|code|complex|contains|" +
@@ -61,12 +62,15 @@ script: |
     indent := text.has_prefix(line, "    ") || text.has_prefix(line, "\t") ||
       (text.has_prefix(line, " ") && text.re_match(`^ {1,3}\t`, line))
     quote_depth := 0
+    content_start := 0
     if text.has_prefix(trimmed, ">") {
       quote := text.re_find(`^([ \t]*(?:>[ \t]*)*>)[ \t]*`, line, 1)
       if quote != undefined {
         prefix := quote[0][1]
         quote_depth = text.count(prefix.text, ">")
+        content_start = prefix.end
         if quote[0][0].end > prefix.end {
+          content_start += 1
           indent = indent || text.re_match(`^(?: {4}| {0,3}\t)`, line[prefix.end+1:])
         }
         trimmed = text.trim_space(line[quote[0][0].end:])
@@ -82,8 +86,11 @@ script: |
     if text.has_prefix(content, "\x60\x60\x60") || text.has_prefix(content, "~~~") {
       marker = text.re_find(`^(\x60{3,}|~{3,})(.*)$`, content, 1)
     }
-    if fence != "" && quote_depth < fence_quote {
-      fence = ""
+    if fence != "" {
+      if quote_depth < fence_quote || (quote_depth == fence_quote && trimmed != "" &&
+        fence_item_indent > 0 && !text.re_match(`^[ \t]{` + string(fence_item_indent) + `,}`, line[content_start:])) {
+        fence = ""
+      }
     }
     boundary := trimmed == "" || text.has_prefix(trimmed, "#") || text.has_prefix(trimmed, "|")
     if html_end != "" {
@@ -101,6 +108,8 @@ script: |
       if marker != undefined && (!text.has_prefix(content, "\x60") || !text.contains(marker[0][2].text, "\x60")) {
         fence = marker[0][1].text
         fence_quote = quote_depth
+        fence_item_indent = 0
+        if lead != undefined { fence_item_indent = lead[0][0].end - content_start }
         boundary = true
       } else if text.has_prefix(trimmed, "<") {
         // Markdown emphasis delimiters are literal in raw HTML blocks.

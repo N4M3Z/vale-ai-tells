@@ -43,26 +43,34 @@ blank_spans := func(source, spans) {
 }
 
 // Mask Markdown fences before finding headings. An open fence ends at
-// the end of its block quote or the end of the document.
+// the end of its block quote, list item, or the document. An indented
+// marker can be code itself, so stop at the end of the indented block.
 fence_spans := func(source) {
     spans := []
     if !text.contains(source, "\x60\x60\x60") && !text.contains(source, "~~~") { return spans }
-    lines := text.re_find(`(?m)^([ \t]*(?:>[ \t]*)*)(?:[-+*][ \t]+|[0-9]+[.)][ \t]+)?(\x60{3,}|~{3,})([^\r\n]*)\r?$`, source, -1)
+    lines := text.re_find(`(?m)^([ \t]*(?:>[ \t]*)*)((?:(?:[-+*]|[0-9]+[.)])[ \t]+)?)(\x60{3,}|~{3,})([^\r\n]*)\r?$`, source, -1)
     if lines == undefined { return spans }
     opening := undefined
     for line in lines {
         whole := line[0]
-        quote := text.count(line[1].text, ">")
-        run := line[2].text
-        suffix := line[3].text
-        if opening != undefined && opening.quote > 0 && whole.begin >= opening.limit {
+        prefix := line[1].text
+        indent := text.re_replace(`^.*> ?`, prefix, "")
+        indented := text.re_match(`^(?: {4}| {0,3}\t)`, indent)
+        if opening != undefined && whole.begin >= opening.limit {
             spans = append(spans, {begin: opening.begin, end: opening.limit})
             opening = undefined
         }
+        quote := text.count(prefix, ">")
+        item := line[2].text
+        run := line[3].text
+        suffix := line[4].text
         if opening == undefined {
             if run[0:1] == "\x60" && text.contains(suffix, "\x60") { continue }
             limit := len(source)
-            if quote > 0 && whole.end < limit {
+            scoped_indent := item != "" || indented
+            if (quote > 0 || scoped_indent) && whole.end < limit {
+                required_indent := len(indent) + len(item)
+                if indented && item == "" { required_indent = 4 }
                 cursor := whole.end + 1
                 for rest in text.split(source[cursor:], "\n") {
                     prefix := text.re_find(`^(?:[ \t]*>)*`, rest, 1)
@@ -70,11 +78,18 @@ fence_spans := func(source) {
                         limit = cursor
                         break
                     }
+                    content := rest[prefix[0][0].end:]
+                    if quote > 0 && text.has_prefix(content, " ") { content = content[1:] }
+                    if scoped_indent && text.trim_space(content) != "" &&
+                        len(content) - len(text.trim_left(content, " \t")) < required_indent {
+                        limit = cursor
+                        break
+                    }
                     cursor += len(rest) + 1
                 }
             }
             opening = {begin: whole.begin, run: run, quote: quote, limit: limit}
-        } else if quote == opening.quote && text.has_prefix(run, opening.run) && text.trim_space(suffix) == "" {
+        } else if item == "" && quote == opening.quote && text.has_prefix(run, opening.run) && text.trim_space(suffix) == "" {
             spans = append(spans, {begin: opening.begin, end: whole.end})
             opening = undefined
         }

@@ -27,6 +27,9 @@ exclude = [".git", ".vale", "tmp"]
 # The missing closing fence is the input that this fixture tests.
 "test-experimental-eof-fence.md" = ["MD046"]
 
+# The first marker is indented code. The second is a fence inside a list item.
+"test-experimental-fence-containers.md" = ["MD046"]
+
 [MD003]
 style = "atx"
 

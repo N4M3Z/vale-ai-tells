@@ -183,3 +183,10 @@ quiet	test-experimental-cdata.html	ai-tells-experimental.ParagraphLengthVariance
 quiet	test-experimental-cdata.html	ai-tells-experimental.TransitionRepetition	4	12
 fire	test-experimental-comment-lines.html	ai-tells-experimental.ParagraphLengthVariance	3	3
 fire	test-experimental-short-intro.html	ai-tells-experimental.ParagraphLengthVariance	3	3			warning	'The keeper counts brass pins
+fire	test-experimental-fence-containers.md	ai-tells-experimental.ParagraphLengthVariance	3	3			warning
+fire	test-experimental-fence-containers.md	ai-tells-experimental.TransitionRepetition	3	3			warning
+quiet	test-experimental-fence-containers.md	ai-tells-experimental.TransitionRepetition	13	22
+fire	test-experimental-fence-containers.md	ai-tells-experimental.ParagraphLengthVariance	25	25			warning
+fire	test-experimental-fence-containers.md	ai-tells-experimental.TransitionRepetition	25	25			warning
+quiet	test-experimental-fence-containers.md	ai-tells.BoldOveruse	26	26
+fire	test-experimental-fence-containers.md	ai-tells.BoldOveruse	27	27	**tin**		warning
