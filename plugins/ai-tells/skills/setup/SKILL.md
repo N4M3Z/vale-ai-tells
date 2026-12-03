@@ -1,6 +1,6 @@
 ---
 name: setup
-description: "Configure Vale for project prose. USE WHEN a draft passes without an expected alert, a generator writes text, or readers see prose in HTML or data files. NOT FOR lint repair on settled text (fix-prose). Use write-prose-fix for its wording edits and review-prose-fix for independent review."
+description: "Configure Vale for project prose. USE WHEN a draft passes without an expected alert, a generator writes text, or readers see prose in HTML or data files. For Vale findings on settled text, use ai-tells:deslop in lint-only mode."
 ---
 
 # setup

@@ -1,7 +1,7 @@
 # Result	File	Rule	First line	Last line	Exact match (optional)	Baseline (pinned, 40-character commit, or Git history if omitted)	Severity (optional)	Message excerpt (optional)
 # Use \n to encode a line break in an exact match.
 # clean requires a baseline alert. quiet is a candidate-only negative control.
-# A new clean row uses the PR base. An existing row uses the commit before the row first appeared on the main branch.
+# A new clean row uses the PR base or local HEAD. An existing row uses the commit before the row first appeared.
 # Specify a base commit when a clean row needs another historical version.
 clean	test-experimental-clean.html	ai-tells-experimental.TransitionRepetition	1	999		pinned
 clean	test-experimental-clean.md	ai-tells-experimental.HeadingTitleCase	11	11		pinned
@@ -173,3 +173,13 @@ fire	test-experimental-transition-quote.md	ai-tells-experimental.TransitionRepet
 clean	test-experimental-transition-quote.md	ai-tells-experimental.TransitionRepetition	3	3		190190ffa1c72203f3845cf0a33440d78ecaddc1	warning	'For exampl'
 fire	test-experimental-package.md	ai-tells-opt-in.InterfaceNarration	3	3	A tile opens with its commands.		warning
 quiet	test-experimental-package.md	ai-tells-opt-in.InterfaceNarration	5	5
+quiet	test-false-positives.md	ai-tells.NegativeParallelism	1749	1749
+fire	test-document.md	ai-tells.VocabularyWarnings	3553	3553	multifaceted		warning
+quiet	test-document.md	ai-tells.VocabularyWarnings	3555	3555
+fire	test-document.md	ai-tells.AIAdjectiveNounPairs	3555	3555	multifaceted issue		error
+fire	test-experimental-cdata.html	ai-tells-experimental.ParagraphLengthVariance	3	3
+fire	test-experimental-cdata.html	ai-tells-experimental.TransitionRepetition	3	3
+quiet	test-experimental-cdata.html	ai-tells-experimental.ParagraphLengthVariance	4	12
+quiet	test-experimental-cdata.html	ai-tells-experimental.TransitionRepetition	4	12
+fire	test-experimental-comment-lines.html	ai-tells-experimental.ParagraphLengthVariance	3	3
+fire	test-experimental-short-intro.html	ai-tells-experimental.ParagraphLengthVariance	3	3			warning	'The keeper counts brass pins

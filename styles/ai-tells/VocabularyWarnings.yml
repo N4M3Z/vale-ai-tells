@@ -15,6 +15,7 @@ tokens:
   - bolstered
   # The adjective-noun rule owns the attributive use.
   - 'multifaceted(?=[.!?;:,]|\s+(?:and|or)\b|$)'
+  - '(?<=\b(?:is|are|was|were|be|been|being)\s+)multifaceted(?=\s+(?:about|across|after|among|around|as|at|before|by|for|from|in|into|of|on|over|through|to|under|with|within|without)\b)'
   # PromotionalPuffery and ParticipialPadding own the named phrases.
   - '(?<!underscoring its )enduring(?!\s+(?:legacy|impact)\b)'
   - unwavering

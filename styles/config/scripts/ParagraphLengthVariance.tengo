@@ -111,13 +111,16 @@ scan_html := func(source) {
     start := 0
     cursor := 0
     for cursor < len(source) {
-        tokens := text.re_find(markup, source[cursor:], 1)
+        pattern := markup
+        if len(contexts) > 0 && contexts[len(contexts) - 1].mode != "" {
+            pattern = `(?s)<!\[CDATA\[.*?(?:\]\]>|\z)|` + markup
+        }
+        tokens := text.re_find(pattern, source[cursor:], 1)
         if tokens == undefined { break }
         token := tokens[0]
         hit := {begin: cursor + token[0].begin, end: cursor + token[0].end}
         cursor = hit.end
-        comment := text.has_prefix(token[0].text, "<!--")
-        if comment {
+        if text.has_prefix(token[0].text, "<!--") || text.has_prefix(token[0].text, "<![CDATA[") {
             if depth == 0 { spans = append(spans, hit) }
             continue
         }
@@ -238,10 +241,11 @@ for span in sections {
     clean = text.re_replace(`(?m)^[ \t]*\{[^\n]*\}[ \t]*$`, clean, "")
 
     // Split into paragraphs within this section.
-    paragraphs := text.re_split(`\n{2,}`, clean)
+    paragraphs := text.re_split(`\n(?:[ \t]*\r?\n)+`, clean)
 
     // Filter to prose paragraphs only.
     lengths := []
+    example := ""
     for p in paragraphs {
         trimmed := text.trim_space(p)
         if trimmed == "" {
@@ -259,6 +263,7 @@ for span in sections {
         words := text.re_split(`\s+`, trimmed)
         // Only count multi-sentence paragraphs (>= 30 words).
         if len(words) >= 30 {
+            if example == "" { example = trimmed }
             lengths = append(lengths, len(words))
         }
     }
@@ -291,7 +296,7 @@ for span in sections {
                 start := span.begin
                 if leading != undefined { start += leading[0][0].end }
                 end := start + len(text.trim_space(section))
-                matches = append(matches, {begin: start, end: end, message: short_message(clean)})
+                matches = append(matches, {begin: start, end: end, message: short_message(example)})
             }
         }
     }

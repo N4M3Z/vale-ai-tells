@@ -1,6 +1,6 @@
 ---
 name: draft
-description: "Draft technical prose and test what each sentence adds. USE WHEN a new draft describes a control or makes an absolute claim. Use it for project terminology in new prose. NOT FOR lint repair on settled text (fix-prose), edits for a supplied lint finding (write-prose-fix), or independent review of a lint repair (review-prose-fix)."
+description: "Draft technical prose and test what each sentence adds. USE WHEN a new draft describes a control or makes an absolute claim. Use it for project terminology in new prose. For Vale findings on settled text, use ai-tells:deslop in lint-only mode."
 ---
 
 # draft

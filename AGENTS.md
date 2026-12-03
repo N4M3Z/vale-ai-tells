@@ -32,6 +32,8 @@ The local Claude Code installation succeeded. The `claude plugin validate` comma
 
 On a fresh clone, run `mise run bootstrap`. It runs `vendir sync`, then `mise install`, then `vale sync`, then the hook installer. A fresh clone includes the vendored files. Without the task templates, mise cannot load tasks that extend them. Use `mise install` and `vendir sync` to recover missing tools and files.
 
+Before you run the tests, set `VALE_AI_TELLS_BASE_STYLES` to the pre-change `styles/` directory. See the [baseline instructions in the README](README.md#working-on-this-repository). The tests also accept `../base/styles`.
+
 Run these commands from the repository root.
 
 ```sh

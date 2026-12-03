@@ -6,8 +6,8 @@ From the project root, substitute the actual draft path in both commands. The fi
 
 ```sh
 printf '%s\n' 'The kiln uses a robust latch.' |
-  vale --config=.vale.ini --output=ai-tells-agent.tmpl --path=notes/kiln.md
-vale --config=.vale.ini --output=ai-tells-agent.tmpl notes/kiln.md
+  vale --config=.vale.ini --output=line --path=notes/kiln.md
+vale --config=.vale.ini --output=line notes/kiln.md
 ```
 
 Look for `ai-tells.OverusedVocabulary` on `robust` in the first result. A configuration error also gives a nonzero exit. Check the rule name before accepting the probe.

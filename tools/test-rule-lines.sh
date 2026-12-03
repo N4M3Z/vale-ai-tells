@@ -40,7 +40,7 @@ jq -e '[.[][]? | select(.Check == "ai-tells-opt-in.InterfaceNarration")] | lengt
   <<< "$default" > /dev/null
 echo "InterfaceNarration is off with the experimental style alone."
 
-# Use the PR base for a new row. For a row that already exists, use the
+# Use the PR base or local HEAD for a new row. For a row that already exists, use the
 # first-parent commit before the row appeared. A recorded commit wins.
 prior_styles=${VALE_AI_TELLS_PRIOR_STYLES:-}
 pr_base=${VALE_AI_TELLS_PR_BASE:-}
@@ -49,8 +49,7 @@ while IFS= read -r row || [[ -n "$row" ]]; do
   if [[ "$row" == clean$'\t'* ]]; then
     selector=$(jq -Rr 'split("\t") | .[6] // ""' <<< "$row")
     if [[ -z "$selector" && -z "$prior_styles" ]]; then
-      ref=${pr_base:-HEAD}
-      if ! git rev-parse --verify "$ref^{commit}" >/dev/null 2>&1; then
+      if ! ref=$(git rev-parse --verify "${pr_base:-HEAD}^{commit}" 2>/dev/null); then
         printf 'FAIL: supply a prior styles directory or record a base commit for the clean assertion.\n' >&2
         exit 1
       fi
@@ -59,7 +58,7 @@ while IFS= read -r row || [[ -n "$row" ]]; do
         introduced=$(git log --first-parent -1 --format=%H -S"$row" "$ref" -- test-rule-lines.tsv)
         selector=$(git rev-parse --verify "$introduced^1")
       else
-        selector=$pr_base
+        selector=$ref
       fi
       if [[ ! "$selector" =~ ^[0-9a-f]{40}$ ]]; then
         printf 'FAIL: could not find a base commit for the clean assertion.\n' >&2

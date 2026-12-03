@@ -14,7 +14,7 @@ nonword: true
 tokens:
   # ContrastiveFormulas covers the standard "not only" and causal forms.
   - '\bnot\s+(?:just|merely|simply)\s+[^.!?;:]{1,60}?\s+but\b'
-  # A full copula in the reply and a repeated kind of complement identify the
-  # reveal. ContrastiveFormulas covers the contracted reply and plural recast.
-  - '\b(?:is|was)\s+not\s+(?:(?:just|only|merely|simply)\s+)?(?:a|an|the)\s+[\w-]+(?:\s+[\w-]+){0,4}[.,;:]\s+(?:it|this|that)\s+(?:is|was)\s+(?:a|an|the)\s+[\w-]+'
+  # After a full stop, accept only "it" as the subject of the reply.
+  # ContrastiveFormulas covers the contracted reply and plural recast.
+  - '\b(?:is|was)\s+not\s+(?:(?:just|only|merely|simply)\s+)?(?:a|an|the)\s+[\w-]+(?:\s+[\w-]+){0,4}(?:[.,;:]\s+it|[,;:]\s+(?:this|that))\s+(?:is|was)\s+(?:a|an|the)\s+[\w-]+'
   - '\b(?:is|was)\s+not\s+(?:(?:just|only|merely|simply)\s+)?about\s+[\w-]+(?:\s+[\w-]+){0,4}[.,;:]\s+(?:it|this|that)\s+(?:is|was)\s+about\s+[\w-]+'

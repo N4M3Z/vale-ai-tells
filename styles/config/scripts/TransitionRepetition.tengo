@@ -131,13 +131,16 @@ scan_html := func(source) {
     start := 0
     cursor := 0
     for cursor < len(source) {
-        tokens := text.re_find(markup, source[cursor:], 1)
+        pattern := markup
+        if len(contexts) > 0 && contexts[len(contexts) - 1].mode != "" {
+            pattern = `(?s)<!\[CDATA\[.*?(?:\]\]>|\z)|` + markup
+        }
+        tokens := text.re_find(pattern, source[cursor:], 1)
         if tokens == undefined { break }
         token := tokens[0]
         hit := {begin: cursor + token[0].begin, end: cursor + token[0].end}
         cursor = hit.end
-        comment := text.has_prefix(token[0].text, "<!--")
-        if comment {
+        if text.has_prefix(token[0].text, "<!--") || text.has_prefix(token[0].text, "<![CDATA[") {
             if depth == 0 { spans = append(spans, hit) }
             continue
         }
