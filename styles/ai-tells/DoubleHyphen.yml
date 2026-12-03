@@ -1,4 +1,10 @@
 ---
+# Prose such as “--e.g.”, “--x=0”, or “--v2.1” can look like an option.
+# Vale 3.18, seven cached text files and 884 Markdown sources: 116 removed, 0 added. All 60 sampled alerts mark CLI options.
+# Examples: --test.parallel (go-proposal.txt:265) and --is-ancestor (go-stdlib.txt:63213).
+# The exception can hide a prose dash before a hyphenated word that resembles a CLI option.
+# Bare separators and one-word options can still match.
+# The exception can hide a prose dash before a decimal number, as in “early --3.14159 hours ahead”.
 extends: existence
 message: "AI punctuation: '%s'. Backtick it if it is a CLI flag or literal, or use a real em dash for punctuation."
 level: error
@@ -8,5 +14,6 @@ nonword: true
 # fixes differ from the em-dash rule's (comma/period/parens), so it carries
 # its own message: backtick CLI flags or literal double hyphens, or promote
 # genuine punctuation to a real em dash character.
+# A long option at a whitespace boundary needs an internal dash, dot, or equals sign.
 tokens:
-  - '--'
+  - '(?!(?<!\S)--[A-Za-z0-9]+(?:[-.=][A-Za-z0-9][A-Za-z0-9.=-]*|(?:[-.][A-Za-z0-9][A-Za-z0-9.-]*)?=[A-Za-z0-9.~_-]*/[A-Za-z0-9./~=_+%-]*)(?=\s|[.,;:!?)]|$))--'

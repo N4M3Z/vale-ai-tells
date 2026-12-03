@@ -1,0 +1,12 @@
+---
+# Vale 3.18 reports 25 alerts in seven cached text files and 9 in 999 Markdown
+# sources. Examples include repeated "dynamic" in 0404-change-prefer-dynamic.md
+# and repeated "ecosystem" in modules2019.md. Such technical passages can keep
+# the terms. The word and phrase rules can still flag individual terms.
+extends: occurrence
+message: "AI vocabulary density: %d terms in one paragraph. Replace general terms with facts. Keep terms that name distinct concepts."
+level: warning
+ignorecase: true
+scope: paragraph
+max: 2
+token: '\b(?:crucial|vital|essential|dynamic|innovative|transformative|embrac(?:e|es|ed|ing)|dive\s+deep|navigat(?:e|es|ed|ing)|journey|ecosystem)\b'

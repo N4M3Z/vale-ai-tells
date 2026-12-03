@@ -1,6 +1,12 @@
 ---
+# The identifier exception can hide capitals in “2ND”, “100X”, or “PHASE1 CHECK2”.
+# Vale 3.18, seven cached text files and 884 Markdown sources: 5 removed, 0 added.
+# All 5 were sentence-case headings with identifiers.
+# Examples: “WGL4 character set” (go-fonts.md:149) and “UTF-8 and string literals” (strings.md:155).
+# A label without digits can still match. Vale can allow a stray capital
+# when its score meets the sentence-case threshold.
 extends: capitalization
-message: "AI formatting: this heading uses Title Case. AI chatbots default to capitalizing all main words in headings. Use sentence case instead."
+message: "AI heading case: '%s'. Use sentence case."
 level: warning
 scope: heading
 match: $sentence
@@ -13,7 +19,9 @@ style: AP
 # prefix tokens also pad the denominator, so a prefixed heading absorbs one
 # more stray capital than a bare one. A fully title-cased remainder
 # ("Step 0: Open the Task List") still flags.
-prefix: '^(?:(?:Appendix|Chapter|Example|Figure|Part|Phase|Section|Stage|Step|Table)\s+(?:\d+(?:\.\d+)*|[A-Z]\b|[IVXLCDM]+\b)|\d+(?:\.\d+)*)[.:]?(?:\s+|$)'
+# An identifier counts as a word. When it comes first, later words
+# still take lowercase. Use the base case check for all other headings.
+prefix: '^(?:(?:(?:Appendix|Chapter|Example|Figure|Part|Phase|Section|Stage|Step|Table)\s+(?:\d+(?:\.\d+)*|[A-Z]\b|[IVXLCDM]+\b)|\d+(?:\.\d+)*)[.:]?(?:\s+|$)|(?:(?:[A-Z][A-Z0-9_-]*[0-9][A-Z0-9_-]*|[0-9][A-Z0-9_-]*[A-Z][A-Z0-9_-]*)|[A-Z][a-z''’-]*(?: [a-z][a-z''’-]*)* (?:[A-Z][A-Z0-9_-]*[0-9][A-Z0-9_-]*|[0-9][A-Z0-9_-]*[A-Z][A-Z0-9_-]*))(?: (?:[a-z][a-z''’-]*|(?:[A-Z][A-Z0-9_-]*[0-9][A-Z0-9_-]*|[0-9][A-Z0-9_-]*[A-Z][A-Z0-9_-]*)))*$)'
 exceptions:
   - API
   - APIs

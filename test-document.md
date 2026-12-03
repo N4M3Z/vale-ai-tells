@@ -3503,3 +3503,53 @@ Worth noting: the cache never sees a cold read.
 The helper is a tool worth its weight.
 
 What is the old index worth after a rebuild?
+
+## Round 3 fixtures
+
+The routing file owns the retry policy.
+
+The three proposals define the schedule.
+
+The three pillars above all others are speed, trust, and scale.
+
+The brass hinge carries the load. The steel latch does not carry it.
+
+The cart carries the parcel. The lift does not carry it.
+
+The status reads "ready"--then the daemon exits.
+
+The press uses no
+lubricant.
+
+The film uses no solvent.
+
+The engineer must implement a change to the schedule.
+
+## Core style ports
+
+Editors need not merely a title but a date for each source.
+
+The account is not a cache. It is a ledger of imports.
+
+This is not about speed; it is about key length.
+
+The proposal showcased the results.
+
+The request may garner more votes.
+
+The update bolstered the claim.
+
+The problem is multifaceted.
+
+The equipment uses an enduring seal.
+
+The technician was unwavering in her support.
+
+We embrace an essential part of each ecosystem.
+
+Check **nipples**, **gaskets**, and
+**washers** before assembly.
+
+The repair is multifaceted in practice.
+
+This multifaceted issue calls for a new latch.

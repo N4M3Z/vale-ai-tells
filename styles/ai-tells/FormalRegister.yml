@@ -1,8 +1,15 @@
 ---
+# The exception can hide a hook in a charity function or a training module.
+# Vale 3.18, seven cached text files and 884 Markdown sources: 0 removed, 0 added.
+# The software exception can hide “hook” in a script for a performance.
+# The hook exception needs a determiner and a software location.
+# The location exception can hide a lesson hook in a history class.
 extends: existence
 message: "AI formalism: '%s'. Use a plainer everyday word (e.g., 'use', 'help', 'start')."
 level: error
 ignorecase: true
+# A hook in a script, file, module, plugin, function, or class stays clean.
+# Qualified names, bare hooks, and other software objects can match.
 tokens:
   - utilize
   - utilizes
@@ -14,9 +21,9 @@ tokens:
   - facilitating
   - facilitated
   - facilitation
-  - implement
-  - implements
-  - implementing
+  - 'implement(?![ \t]+(?:a|an|the)[ \t]+hook\b(?=[ \t]+in[ \t]+(?:a|an|the)[ \t]+(?:[\w-]+[ \t]+)?(?:script|file|module|plugin|function|class)\b))'
+  - 'implements(?![ \t]+(?:a|an|the)[ \t]+hook\b(?=[ \t]+in[ \t]+(?:a|an|the)[ \t]+(?:[\w-]+[ \t]+)?(?:script|file|module|plugin|function|class)\b))'
+  - 'implementing(?![ \t]+(?:a|an|the)[ \t]+hook\b(?=[ \t]+in[ \t]+(?:a|an|the)[ \t]+(?:[\w-]+[ \t]+)?(?:script|file|module|plugin|function|class)\b))'
   - implementation
   - commence
   - commences

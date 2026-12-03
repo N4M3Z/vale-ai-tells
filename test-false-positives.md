@@ -1696,3 +1696,54 @@ The service keeps two days' worth of logs.
 The founder's net worth fell with the stock.
 
 The survey measures self-worth on a five-point scale.
+
+## Round 3 fixtures
+
+The mount uses a tmpfs that root owns.
+
+The two rails above support the cover.
+
+The sixth page lists the names of the volunteers who will staff the desks. That sheet does not contain the names of the people who will work outside.
+
+Pass --dry-run to the exporter.
+
+The gauge accepts no
+more than three scales.
+
+Choose the smallest number of plugs this panel uses
+
+No spare sockets are available.
+
+Implement the hook in a local module.
+
+## Core style controls
+
+The latch is not a hinge. It connects the plates.
+
+The crews did not just test. They repaired the loose clamp.
+
+Garner measured the beam.
+
+The museum has a glass showcase.
+
+The ecosystem needs this essential nutrient.
+
+Match **red** with **green** after running `echo **sample**`.
+
+- **Copper** goes in first.
+- **Zinc** goes in next.
+- **Tin** goes in last.
+
+```markdown
+The example has **one**, **two**, and **three** markers.
+```
+
+The copper pin has no slot. It fits inside the ring.
+
+The beam supports the south end of the roof.
+
+An essential nutrient enters the seed through its roots.
+
+Check **copper** and **tin** before assembly.
+
+The crate is not a dependency. This is a public holiday.

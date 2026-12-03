@@ -1,0 +1,10 @@
+---
+# Vale 3.29: 114 text alerts, 2 Markdown alerts on the cached corpus.
+# Examples: --test.parallel (go-proposal.txt:265) and --is-ancestor (go-stdlib.txt:63213).
+# Mark the same two characters as DoubleHyphen. Keep options in code spans.
+extends: existence
+message: "AI punctuation: '%s'. Put the command option in backticks."
+level: warning
+nonword: true
+tokens:
+  - "(?=(?<!\\S)--[A-Za-z0-9]+(?:[-.=][A-Za-z0-9][A-Za-z0-9.=-]*|(?:[-.][A-Za-z0-9][A-Za-z0-9.-]*)?=[A-Za-z0-9.~_-]*/[A-Za-z0-9./~=_+%-]*)(?=\\s|[.,;:!?)]|$))--"

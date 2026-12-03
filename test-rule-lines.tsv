@@ -1,0 +1,192 @@
+# Result	File	Rule	First line	Last line	Exact match (optional)	Baseline (pinned, 40-character commit, or Git history if omitted)	Severity (optional)	Message excerpt (optional)
+# Use \n to encode a line break in an exact match.
+# clean requires a baseline alert. quiet is a candidate-only negative control.
+# A new clean row uses the PR base or local HEAD. An existing row uses the commit before the row first appeared.
+# Specify a base commit when a clean row needs another historical version.
+clean	test-experimental-clean.html	ai-tells-experimental.TransitionRepetition	1	999		pinned
+clean	test-experimental-clean.md	ai-tells-experimental.HeadingTitleCase	11	11		pinned
+clean	test-experimental-clean.md	ai-tells-experimental.HeadingTitleCase	19	19		pinned
+quiet	test-experimental-clean.md	ai-tells-opt-in.InterfaceNarration	5	9
+quiet	test-experimental-clean.md	ai-tells-opt-in.InterfaceNarration	15	15
+quiet	test-experimental-clean.md	ai-tells-opt-in.InterfaceNarration	17	17
+quiet	test-experimental-clean.md	ai-tells-opt-in.InterfaceNarration	21	21
+quiet	test-experimental-clean.md	ai-tells-opt-in.InterfaceNarration	23	23
+quiet	test-experimental-clean.md	ai-tells-opt-in.InterfaceNarration	25	25
+quiet	test-experimental-clean.md	ai-tells-opt-in.InterfaceNarration	27	27
+quiet	test-experimental-clean.md	ai-tells-opt-in.InterfaceNarration	29	29
+quiet	test-experimental-clean.md	ai-tells-opt-in.InterfaceNarration	31	31
+quiet	test-experimental-clean.md	ai-tells-opt-in.InterfaceNarration	33	33
+fire	test-experimental-passives.txt	ai-tells-experimental.PassiveVoice	5	5
+fire	test-experimental-passives.txt	ai-tells-experimental.PassiveVoiceAdverb	6	6
+fire	test-experimental-fences.md	ai-tells-experimental.ParagraphLengthVariance	5	5
+fire	test-experimental-fences.md	ai-tells-experimental.TransitionRepetition	28	28
+fire	test-experimental-passives.txt	ai-tells-experimental.PassiveVoice	1	1
+fire	test-experimental-passives.txt	ai-tells-experimental.PassiveVoiceAdverb	3	3
+fire	test-experimental.html	ai-tells-experimental.ParagraphLengthVariance	7	7
+fire	test-experimental.html	ai-tells-experimental.TransitionRepetition	28	28
+fire	test-experimental.md	ai-tells-experimental.HeadingTitleCase	29	29
+fire	test-experimental.md	ai-tells-experimental.HeadingTitleCase	29	29	FW124 Check The Motor
+fire	test-experimental.md	ai-tells-opt-in.InterfaceNarration	23	23	A card shows its settings.
+fire	test-experimental.md	ai-tells-opt-in.InterfaceNarration	25	25	Click a row to open the record.
+fire	test-experimental.md	ai-tells-opt-in.InterfaceNarration	27	27	Each row in the list is a link to the form.
+fire	test-experimental.md	ai-tells-opt-in.InterfaceNarration	33	33	A tile opens with its commands.
+fire	test-experimental.md	ai-tells-opt-in.InterfaceNarration	35	35
+fire	test-experimental.md	ai-tells-opt-in.InterfaceNarration	41	41
+fire	test-experimental.md	ai-tells-opt-in.InterfaceNarration	43	43
+fire	test-experimental.md	ai-tells-opt-in.InterfaceNarration	45	45	a tile opens with its commands.
+fire	test-experimental.md	ai-tells-opt-in.InterfaceNarration	47	47
+fire	test-experimental.md	ai-tells-opt-in.InterfaceNarration	49	49
+fire	test-experimental.md	ai-tells-experimental.ParagraphLengthVariance	5	5
+fire	test-experimental.md	ai-tells-experimental.PassiveVoice	19	19	was broken
+fire	test-experimental.md	ai-tells-experimental.PassiveVoice	37	37
+fire	test-experimental.md	ai-tells-experimental.PassiveVoiceAdverb	21	21	was carefully packed
+fire	test-experimental.md	ai-tells-experimental.PassiveVoiceAdverb	39	39
+fire	test-document.md	ai-tells.FigurativeOwns	3509	3509
+fire	test-document.md	ai-tells.CataphoricForecasting	3511	3511
+fire	test-document.md	ai-tells.CataphoricForecasting	3513	3513
+fire	test-document.md	ai-tells.ParallelStaccato	3515	3515
+fire	test-document.md	ai-tells.ParallelStaccato	3517	3517
+fire	test-document.md	ai-tells.DoubleHyphen	3519	3519
+quiet	test-document.md	ai-tells.NegatedObject	3521	3522
+fire	test-document.md	ai-tells.NegatedObject	3524	3524	uses no solvent
+clean	test-false-positives.md	ai-tells.FigurativeOwns	1702	1702		pinned
+clean	test-false-positives.md	ai-tells.CataphoricForecasting	1704	1704		pinned
+clean	test-false-positives.md	ai-tells.ParallelStaccato	1706	1706		pinned
+clean	test-false-positives.md	ai-tells.DoubleHyphen	1708	1708		pinned
+quiet	test-false-positives.md	ai-tells.NegatedObject	1710	1711
+quiet	test-false-positives.md	ai-tells.NegatedObject	1713	1715
+fire	test-document.md	ai-tells.FormalRegister	3526	3526
+clean	test-false-positives.md	ai-tells.FormalRegister	1717	1717		pinned
+fire	test-experimental-review-list-transitions.md	ai-tells-experimental.TransitionRepetition	3	3
+fire	test-experimental.md	ai-tells-opt-in.InterfaceNarration	51	51	A drawer opens with its commands.
+fire	test-experimental.md	ai-tells-opt-in.InterfaceNarration	53	53	A tile appears with its commands.
+fire	test-experimental.md	ai-tells-opt-in.InterfaceNarration	55	55	Clicking a tile opens its commands.
+fire	test-experimental.md	ai-tells-opt-in.InterfaceNarration	57	57	A tile opens, showing its commands.
+fire	test-experimental.md	ai-tells-opt-in.InterfaceNarration	59	59	The tile then lists its commands.
+fire	test-experimental.md	ai-tells-experimental.PassiveVoice	61	61
+fire	test-experimental.md	ai-tells-experimental.PassiveVoiceAdverb	63	63
+fire	test-experimental-inert-headings.html	ai-tells-experimental.ParagraphLengthVariance	1	999
+fire	test-experimental-inert-headings.html	ai-tells-experimental.TransitionRepetition	1	999
+clean	test-experimental-long-fence.md	ai-tells-experimental.ParagraphLengthVariance	1	999		pinned
+clean	test-experimental-long-fence.md	ai-tells-experimental.TransitionRepetition	1	999		pinned
+clean	test-experimental-heading-identifier.md	ai-tells-experimental.HeadingTitleCase	1	1		pinned
+fire	test-experimental-heading-identifier.md	ai-tells-experimental.HeadingTitleCase	3	3	ZX80 Repairs at sea
+fire	test-experimental-heading-identifier.md	ai-tells-experimental.HeadingTitleCase	5	5	Send the Annual totals to B52
+quiet	test-experimental-clean.md	ai-tells-opt-in.InterfaceNarration	35	35
+fire	test-experimental-textarea.html	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-textarea.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-fenced-sentences-control.md	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-fenced-sentences-control.md	ai-tells-experimental.TransitionRepetition	1	1
+# Opaque HTML headings preserve the visible prose alerts.
+# clean requires a baseline alert. quiet is a candidate-only negative control.
+fire	test-experimental-opaque-comment.html	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-opaque-comment.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-opaque-iframe.html	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-opaque-iframe.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-opaque-noembed.html	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-opaque-noembed.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-opaque-noframes.html	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-opaque-noframes.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-opaque-noscript.html	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-opaque-noscript.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-opaque-plaintext.html	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-opaque-plaintext.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-opaque-script.html	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-opaque-script.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-opaque-style.html	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-opaque-style.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-opaque-template.html	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-opaque-template.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-opaque-title.html	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-opaque-title.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-opaque-xmp.html	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-opaque-xmp.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-long-fence-quote.md	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-opaque-svg-title.html	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-long-fence-quote.md	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-opaque-svg-title.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-opaque-svg-self-closing-style.html	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-opaque-svg-self-closing-style.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-opaque-svg-self-closing-title.html	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-opaque-svg-self-closing-title.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-opaque-textarea-attribute-slash.html	ai-tells-experimental.ParagraphLengthVariance	1	1
+fire	test-experimental-opaque-textarea-attribute-slash.html	ai-tells-experimental.TransitionRepetition	1	1
+fire	test-experimental-warning-tier.md	ai-tells.FigurativeOwnsFilesystem	3	3
+fire	test-experimental-warning-tier.md	ai-tells.FigurativeOwnsFilesystem	5	5
+fire	test-experimental-warning-tier.md	ai-tells.FormalRegisterHook	7	7
+fire	test-experimental-warning-tier.md	ai-tells.CataphoricForecastingAbove	9	9
+fire	test-experimental-warning-tier.md	ai-tells.DoubleHyphenOption	11	11
+quiet	test-experimental-warning-tier.md	ai-tells.DoubleHyphenOption	13	13
+fire	test-experimental-warning-tier.md	ai-tells-opt-in.DocumentNarration	15	15
+fire	test-experimental-warning-tier.md	ai-tells.NegatedObjectSoftWrap	17	18
+quiet	test-experimental-warning-tier.md	ai-tells.NegatedObjectSoftWrap	20	20
+fire	test-document.md	ai-tells.NegativeParallelism	3530	3530	not merely a title but		warning
+fire	test-document.md	ai-tells.NegativeParallelism	3532	3532	is not a cache. It is a ledger		warning
+fire	test-document.md	ai-tells.NegativeParallelism	3534	3534	is not about speed; it is about key		warning
+fire	test-document.md	ai-tells.VocabularyWarnings	3536	3536	showcased		warning
+fire	test-document.md	ai-tells.VocabularyWarnings	3538	3538	garner		warning
+fire	test-document.md	ai-tells.VocabularyWarnings	3540	3540	bolstered		warning
+fire	test-document.md	ai-tells.VocabularyWarnings	3542	3542	multifaceted		warning
+fire	test-document.md	ai-tells.VocabularyWarnings	3544	3544	enduring		warning
+fire	test-document.md	ai-tells.VocabularyWarnings	3546	3546	unwavering		warning
+fire	test-document.md	ai-tells.VocabularyDensity	3548	3548	embrace		warning
+fire	test-document.md	ai-tells.BoldOveruse	3551	3551	**washers**		warning
+quiet	test-false-positives.md	ai-tells.NegativeParallelism	1721	1723
+quiet	test-false-positives.md	ai-tells.VocabularyWarnings	1725	1727
+quiet	test-false-positives.md	ai-tells.VocabularyDensity	1729	1729
+quiet	test-false-positives.md	ai-tells.BoldOveruse	1731	1739
+fire	test-experimental-warning-tier.md	ai-tells.FigurativeOwnsFilesystem	22	22	owns every file		warning
+clean	test-experimental-warning-tier.md	ai-tells.FigurativeOwns	22	22		190190ffa1c72203f3845cf0a33440d78ecaddc1	error
+fire	test-experimental-warning-tier.md	ai-tells.CataphoricForecastingAbove	24	24	These three main principles		warning
+clean	test-experimental-warning-tier.md	ai-tells.CataphoricForecasting	24	24		190190ffa1c72203f3845cf0a33440d78ecaddc1	error
+fire	test-experimental-warning-tier.md	ai-tells.DoubleHyphenOption	26	26	--		warning
+clean	test-experimental-warning-tier.md	ai-tells.DoubleHyphen	26	26		190190ffa1c72203f3845cf0a33440d78ecaddc1	error
+quiet	test-false-positives.md	ai-tells.NegativeParallelism	1741	1741
+quiet	test-false-positives.md	ai-tells.VocabularyWarnings	1743	1743
+quiet	test-false-positives.md	ai-tells.VocabularyDensity	1745	1745
+quiet	test-false-positives.md	ai-tells.BoldOveruse	1747	1747
+clean	test-experimental-warning-tier.md	ai-tells.BoldOveruse	30	30		190190ffa1c72203f3845cf0a33440d78ecaddc1	warning
+fire	test-experimental-warning-tier.md	ai-tells.BoldOveruse	32	32	__low__		warning
+quiet	test-experimental-warning-tier.md	ai-tells.BoldOveruse	32	32	__medium__
+fire	test-experimental-warning-tier.md	ai-tells.BoldOveruse	34	35	**low\nvoltage**		warning
+quiet	test-experimental-warning-tier.md	ai-tells.BoldOveruse	34	35	**medium**
+quiet	test-experimental-warning-tier.md	ai-tells.BoldOveruse	37	39
+clean	test-experimental-bold-html.html	ai-tells.BoldOveruse	1	1		190190ffa1c72203f3845cf0a33440d78ecaddc1	warning
+clean	test-experimental-bold-html.html	ai-tells.BoldOveruse	3	3		190190ffa1c72203f3845cf0a33440d78ecaddc1	warning
+quiet	test-experimental-bold-html.html	ai-tells.BoldOveruse	5	5
+quiet	test-experimental-warning-tier.md	ai-tells.BoldOveruse	44	44
+fire	test-experimental-duplicate-sections.html	ai-tells-experimental.TransitionRepetition	3	3			warning
+quiet	test-experimental-duplicate-sections.html	ai-tells-experimental.TransitionRepetition	4	12
+fire	test-experimental-duplicate-sections.html	ai-tells-experimental.TransitionRepetition	13	13			warning
+quiet	test-experimental-duplicate-sections.html	ai-tells-experimental.TransitionRepetition	14	23
+fire	test-experimental-duplicate-sections.html	ai-tells-experimental.ParagraphLengthVariance	3	3			warning
+quiet	test-experimental-duplicate-sections.html	ai-tells-experimental.ParagraphLengthVariance	4	12
+fire	test-experimental-duplicate-sections.html	ai-tells-experimental.ParagraphLengthVariance	13	13			warning
+quiet	test-experimental-duplicate-sections.html	ai-tells-experimental.ParagraphLengthVariance	14	23
+clean	test-experimental-eof-fence.md	ai-tells-experimental.TransitionRepetition	3	12		190190ffa1c72203f3845cf0a33440d78ecaddc1	warning
+quiet	test-experimental-eof-fence.md	ai-tells-experimental.TransitionRepetition	1	2
+clean	test-experimental-eof-fence.md	ai-tells-experimental.ParagraphLengthVariance	3	12		190190ffa1c72203f3845cf0a33440d78ecaddc1	warning
+quiet	test-experimental-eof-fence.md	ai-tells-experimental.ParagraphLengthVariance	1	2
+fire	test-experimental-warning-tier.md	ai-tells.NegatedObjectSoftWrap	41	42	sees no\ncracks		warning
+clean	test-experimental-warning-tier.md	ai-tells.NegatedObjectSoftWrap	41	42	sees no\nc	190190ffa1c72203f3845cf0a33440d78ecaddc1	warning
+fire	test-experimental-transition-quote.md	ai-tells-experimental.TransitionRepetition	3	3			warning	'For example'
+clean	test-experimental-transition-quote.md	ai-tells-experimental.TransitionRepetition	3	3		190190ffa1c72203f3845cf0a33440d78ecaddc1	warning	'For exampl'
+fire	test-experimental-package.md	ai-tells-opt-in.InterfaceNarration	3	3	A tile opens with its commands.		warning
+quiet	test-experimental-package.md	ai-tells-opt-in.InterfaceNarration	5	5
+quiet	test-false-positives.md	ai-tells.NegativeParallelism	1749	1749
+fire	test-document.md	ai-tells.VocabularyWarnings	3553	3553	multifaceted		warning
+quiet	test-document.md	ai-tells.VocabularyWarnings	3555	3555
+fire	test-document.md	ai-tells.AIAdjectiveNounPairs	3555	3555	multifaceted issue		error
+fire	test-experimental-cdata.html	ai-tells-experimental.ParagraphLengthVariance	3	3
+fire	test-experimental-cdata.html	ai-tells-experimental.TransitionRepetition	3	3
+quiet	test-experimental-cdata.html	ai-tells-experimental.ParagraphLengthVariance	4	12
+quiet	test-experimental-cdata.html	ai-tells-experimental.TransitionRepetition	4	12
+fire	test-experimental-comment-lines.html	ai-tells-experimental.ParagraphLengthVariance	3	3
+fire	test-experimental-short-intro.html	ai-tells-experimental.ParagraphLengthVariance	3	3			warning	'The keeper counts brass pins
+fire	test-experimental-fence-containers.md	ai-tells-experimental.ParagraphLengthVariance	3	3			warning
+fire	test-experimental-fence-containers.md	ai-tells-experimental.TransitionRepetition	3	3			warning
+quiet	test-experimental-fence-containers.md	ai-tells-experimental.TransitionRepetition	13	22
+fire	test-experimental-fence-containers.md	ai-tells-experimental.ParagraphLengthVariance	25	25			warning
+fire	test-experimental-fence-containers.md	ai-tells-experimental.TransitionRepetition	25	25			warning
+quiet	test-experimental-fence-containers.md	ai-tells.BoldOveruse	26	26
+fire	test-experimental-fence-containers.md	ai-tells.BoldOveruse	27	27	**tin**		warning

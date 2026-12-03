@@ -1,0 +1,20 @@
+---
+# “The restaurant menu shows its options.” and “The link takes you to the station.” can both match.
+# Vale 3.18, seven cached text files and 884 Markdown sources: 0 alerts.
+# A physical instruction such as “The panel opens when you tilt it.” can match.
+extends: existence
+message: "AI interface narration: '%s'. Keep the instruction and any consequence the reader needs."
+level: warning
+nonword: true
+ignorecase: true
+# Enable this rule explicitly. Short destinations and steps can be necessary.
+# More detail, an unfamiliar control, or an unrecognized verb can escape.
+# The rule cannot determine what a reader can already see.
+tokens:
+  - '(?:^|(?<=[.!?]\s)|(?<=,\sand\s))(?:the|a|an|each|every|this|that|your|its)\s+(?:[\w-]+\s+)?(?:tile|button|link|row|tab|card|panel|menu|badge|toggle)\s+(?:then\s+|will\s+)?(?:(?:opens?|shows?|expands?)(?:\s+to\s+(?:show|reveal)|\s+with(?=\s+(?:the|their)\b))?\s+(?:its|their|the)\s+(?:commands|options|actions|contents|details|settings|steps)|copies\s+(?:its|their|the)\s+[\w-]+(?:\s+to\s+(?:its|your|the)\s+[\w-]+)?|(?:opens?|expands?)\s+when\s+you\s+[\w-]+\s+it)[.!?](?=\s|$)'
+  - '(?:^|(?<=[.!?]\s))(?:tile|button|link|row|tab|card|panel|menu|badge|toggle)s\s+(?:open|show|expand)(?:\s+with)?\s+their\s+(?:commands|options|actions|contents|details|settings|steps)[.!?](?=\s|$)'
+  - '(?:^|(?<=[.!?]\s))(?:click|tap|hover\s+over|press)\s+(?:the|a|an|each|this|that)\s+(?:tile|button|link|row|tab|card|panel|menu|badge|toggle|layer\s+in\s+the\s+list)\b[^,;.!?]*?\s+to\s+(?:open|show|expand|go to|copy)\b(?:(?!\b(?:if|unless|until|when|only|after|before|without|in|as|and)\b)[^,;.!?])*[.!?](?=\s|$)'
+  - '(?:^|(?<=[.!?]\s))open\s+(?:the|a|an|this|that)\s+(?:[\w-]+\s+)?(?:tile|panel|menu|tab)\s+to\s+(?:see|show|reveal)\s+its\s+(?:commands|options|actions|contents|details|settings|steps)[.!?](?=\s|$)'
+  - '(?:^|(?<=[.!?]\s))(?:the|a|an|each|every|this|that)\s+(?:row|card)(?:\s+(?:of|in)\s+the\s+list(?:\s+(?:above|below))?)?\s+is\s+a\s+link\s+to\s+(?:(?!\b(?:which|who|when|where|after|before|that\s+(?:the|a|an|you|we|they|he|she|it))\b)[^,;.!?])+[.!?](?=\s|$)'
+  - '(?:^|(?<=[.!?]\s)|(?<=,\sand\s))(?:(?:the|a|an|each|every|this|that|your|its)\s+(?:[\w-]+\s+)?(?:tile|button|link|row|tab|card|panel|menu|badge|toggle|drawer)\s+(?:then\s+|will\s+)?(?:(?:opens?|appears?)\s+with|opens?,\s+showing|then\s+lists?)|(?:clicking|tapping|pressing)\s+(?:the|a|an|this|that)\s+(?:tile|button|link|row|tab|card|panel|menu|badge|toggle|drawer)\s+opens?)\s+its\s+(?:commands|options|actions|contents|details|settings|steps)[.!?](?=\s|$)'
+  - '(?:^|(?<=[.!?]\s))(?:the|a|an|this|that)\s+(?:tile|button|link|row|tab|card|panel|menu|badge|toggle)\s+takes\s+you\s+to\s+the\s+[\w-]+(?:\s+[\w-]+)?[.!?](?=\s|$)'

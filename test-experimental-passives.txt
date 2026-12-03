@@ -1,0 +1,6 @@
+The proposal has been `rejected by the committee <decision.html>`_.
+
+The defaults were finally `changed in March <changes.html>`_.
+
+The switch is `enabled` in this menu.
+The switch was finally `enabled` in that menu.

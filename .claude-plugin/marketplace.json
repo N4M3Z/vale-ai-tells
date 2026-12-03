@@ -1,0 +1,16 @@
+{
+  "name": "vale-ai-tells",
+  "metadata": {
+    "description": "Writing skills for technical documentation with Vale."
+  },
+  "owner": {
+    "name": "N4M3Z"
+  },
+  "plugins": [
+    {
+      "name": "ai-tells",
+      "source": "./plugins/ai-tells",
+      "description": "Set up Vale, draft technical prose and check that each rewrite preserves the facts."
+    }
+  ]
+}
