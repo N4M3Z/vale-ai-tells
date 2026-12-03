@@ -21,6 +21,12 @@ exclude = [".git", ".vale", "tmp"]
 # This fixture tests list continuations indented by four spaces.
 "test-experimental-review-list-transitions.md" = ["MD077"]
 
+# These forms exercise indented code and both strong emphasis delimiters.
+"test-experimental-warning-tier.md" = ["MD046", "MD050"]
+
+# The missing closing fence is the input that this fixture tests.
+"test-experimental-eof-fence.md" = ["MD046"]
+
 [MD003]
 style = "atx"
 

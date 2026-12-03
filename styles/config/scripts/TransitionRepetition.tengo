@@ -62,33 +62,45 @@ blank_spans := func(source, spans) {
     return text.join(append(parts, source[cursor:]), "")
 }
 
-// A shorter run of backticks inside a long fence is part of the example.
-// Keep the existing mask for ordinary three-backtick examples.
-long_fence_spans := func(source) {
+// Mask Markdown fences before finding headings. An open fence ends at
+// the end of its block quote or the end of the document.
+fence_spans := func(source) {
     spans := []
-    if !text.contains(source, "````") { return spans }
-    markers := text.re_find(`(?m)^([ \t]*(?:>[ \t]*)*)(?:[-+*][ \t]+|[0-9]+[.)][ \t]+)?(\x60{3,})([^\r\n]*)\r?$`, source, -1)
-    if markers == undefined { return spans }
+    if !text.contains(source, "\x60\x60\x60") && !text.contains(source, "~~~") { return spans }
+    lines := text.re_find(`(?m)^([ \t]*(?:>[ \t]*)*)(?:[-+*][ \t]+|[0-9]+[.)][ \t]+)?(\x60{3,}|~{3,})([^\r\n]*)\r?$`, source, -1)
+    if lines == undefined { return spans }
     opening := undefined
-    for marker in markers {
-        whole := marker[0]
-        prefix := marker[1].text
-        run := marker[2].text
-        suffix := marker[3].text
-        quote := text.re_replace(`[ \t]`, prefix, "")
-        if opening != undefined && quote != opening.quote {
-            continue
-        }
-        if opening == undefined {
-            if !text.contains(suffix, "\x60") {
-                opening = {begin: whole.begin, size: len(run), quote: quote}
-            }
-        } else if len(run) >= opening.size && text.trim_space(suffix) == "" {
-            if opening.size > 3 || len(run) > 3 {
-                spans = append(spans, {begin: opening.begin, end: whole.end})
-            }
+    for line in lines {
+        whole := line[0]
+        quote := text.count(line[1].text, ">")
+        run := line[2].text
+        suffix := line[3].text
+        if opening != undefined && opening.quote > 0 && whole.begin >= opening.limit {
+            spans = append(spans, {begin: opening.begin, end: opening.limit})
             opening = undefined
         }
+        if opening == undefined {
+            if run[0:1] == "\x60" && text.contains(suffix, "\x60") { continue }
+            limit := len(source)
+            if quote > 0 && whole.end < limit {
+                cursor := whole.end + 1
+                for rest in text.split(source[cursor:], "\n") {
+                    prefix := text.re_find(`^(?:[ \t]*>)*`, rest, 1)
+                    if text.count(prefix[0][0].text, ">") < quote {
+                        limit = cursor
+                        break
+                    }
+                    cursor += len(rest) + 1
+                }
+            }
+            opening = {begin: whole.begin, run: run, quote: quote, limit: limit}
+        } else if quote == opening.quote && text.has_prefix(run, opening.run) && text.trim_space(suffix) == "" {
+            spans = append(spans, {begin: opening.begin, end: whole.end})
+            opening = undefined
+        }
+    }
+    if opening != undefined {
+        spans = append(spans, {begin: opening.begin, end: opening.limit})
     }
     return spans
 }
@@ -207,7 +219,7 @@ if is_html {
     prose_scope = blank_spans(scope, html.opaque)
     headings = html.headings
 } else {
-    prose_scope = blank_spans(scope, long_fence_spans(scope))
+    prose_scope = blank_spans(scope, fence_spans(scope))
     found := text.re_find(`(?m)^#{1,6}\s+[^\n]+\n`, prose_scope, -1)
     if found != undefined {
         for hit in found { headings = append(headings, hit[0]) }
@@ -223,7 +235,7 @@ for heading in headings {
 sections = append(sections, {begin: section_start, end: len(scope)})
 
 for span in sections {
-    section := text.trim_space(scope[span.begin:span.end])
+    section := scope[span.begin:span.end]
     clean := text.trim_space(prose_scope[span.begin:span.end])
     if clean == "" {
         continue
@@ -244,35 +256,28 @@ for span in sections {
     clean = text.re_replace(`(?s)\A---\n.*?\n---(?:\n|\z)`, clean, "")
     clean = text.re_replace(`(?s)</?[A-Za-z][A-Za-z0-9.:-]*(?:\s[^<>]*?)?/?>`, clean, "")
     clean = text.re_replace(`(?m)^[ \t]*\{[^\n]*\}[ \t]*$`, clean, "")
-    clean_lower := text.to_lower(clean)
-
-    if text.trim_space(clean_lower) == "" {
+    if text.trim_space(clean) == "" {
         continue
     }
 
     // Count occurrences of each transition using word-boundary regex.
     repeated := ""
     for t in transitions {
-        found := text.re_find(`\b` + t + `\b`, clean_lower, -1)
+        found := text.re_find(`(?i)\b` + t + `\b`, clean, -1)
         count := 0
         if found != undefined { count = len(found) }
         if count >= 3 {
-            first := found[0][0]
-            repeated = clean[first.begin:first.end]
+            repeated = found[0][0].text
             break
         }
     }
 
     if repeated != "" {
         // Flag the entire section.
-        start := text.index(scope, section)
-        if start < 0 {
-            start = 0
-        }
-        end := start + len(section)
-        if end > len(scope) {
-            end = len(scope)
-        }
+        leading := text.re_find(`^[\s\v\p{Z}\x{0085}]+`, section, 1)
+        start := span.begin
+        if leading != undefined { start += leading[0][0].end }
+        end := start + len(text.trim_space(section))
         matches = append(matches, {begin: start, end: end, message: short_message(repeated)})
     }
 }

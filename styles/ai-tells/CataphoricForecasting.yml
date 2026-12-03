@@ -57,7 +57,7 @@ tokens:
 
   # --- Demonstrative + cardinal + framework noun ("These three pillars," "the
   # four personas"), the count-led reference the capitalized tokens miss.
-  - "\\b(?:[Tt]hese|[Tt]hose|[Tt]he) (?:two|three|four|five|six|seven|eight|nine|ten) (?![A-Za-z][a-z]+ above\\b(?! (?:the|a|an|our|your|their|its|his|her|my|this|that|these|those|all|every|each|any|some|no|us|them|it|you|me|him|everything|everyone|everybody|anything|anyone|anybody|nothing|nobody|none|others?)\\b| [A-Z0-9]))(?:(?:key|main|core|central|critical|essential|guiding|foundational|distinct|broad|common|primary|fundamental|overarching|major|underlying|driving|crucial|basic) )?(?:pillars|principles|tenets|cornerstones|throughlines|through-lines|personas|archetypes|imperatives|superpowers|levers|horizons|motifs|paradigms)\\b"
+  - "\\b(?:[Tt]hese|[Tt]hose|[Tt]he) (?:two|three|four|five|six|seven|eight|nine|ten) (?!(?:(?:key|main|core|central|critical|essential|guiding|foundational|distinct|broad|common|primary|fundamental|overarching|major|underlying|driving|crucial|basic) )?[A-Za-z][a-z]+ above\\b(?! (?:the|a|an|our|your|their|its|his|her|my|this|that|these|those|all|every|each|any|some|no|us|them|it|you|me|him|everything|everyone|everybody|anything|anyone|anybody|nothing|nobody|none|others?)\\b| [A-Z0-9]))(?:(?:key|main|core|central|critical|essential|guiding|foundational|distinct|broad|common|primary|fundamental|overarching|major|underlying|driving|crucial|basic) )?(?:pillars|principles|tenets|cornerstones|throughlines|through-lines|personas|archetypes|imperatives|superpowers|levers|horizons|motifs|paradigms)\\b"
 
   # --- Pattern D: process decomposition — progression or split verb, then a
   # preposition, then a mid-sentence cardinal and a sequential-structure noun
@@ -86,7 +86,7 @@ tokens:
   # "The three of us"), excluded by the lookahead. A legitimate
   # back-reference fires too ("The two functions return different types.");
   # drop the count or add a project exception.
-  - "\\bThe (?:[Tt]wo|[Tt]hree|[Ff]our|[Ff]ive|[Ss]ix|[Ss]even|[Ee]ight|[Nn]ine|[Tt]en) (?![A-Za-z][a-z]+ above\\b(?! (?:the|a|an|our|your|their|its|his|her|my|this|that|these|those|all|every|each|any|some|no|us|them|it|you|me|him|everything|everyone|everybody|anything|anyone|anybody|nothing|nobody|none|others?)\\b| [A-Z0-9]))(?!(?:of|or|to|and|in|out|percent|dozen|hundred|thousand|million|billion|seconds?|minutes?|hours?|days?|weeks?|months?|quarters?|years?|decades?|times)\\b)[A-Za-z][a-z]+"
+  - "\\bThe (?:[Tt]wo|[Tt]hree|[Ff]our|[Ff]ive|[Ss]ix|[Ss]even|[Ee]ight|[Nn]ine|[Tt]en) (?!(?:(?:key|main|core|central|critical|essential|guiding|foundational|distinct|broad|common|primary|fundamental|overarching|major|underlying|driving|crucial|basic) )?[A-Za-z][a-z]+ above\\b(?! (?:the|a|an|our|your|their|its|his|her|my|this|that|these|those|all|every|each|any|some|no|us|them|it|you|me|him|everything|everyone|everybody|anything|anyone|anybody|nothing|nobody|none|others?)\\b| [A-Z0-9]))(?!(?:of|or|to|and|in|out|percent|dozen|hundred|thousand|million|billion|seconds?|minutes?|hours?|days?|weeks?|months?|quarters?|years?|decades?|times)\\b)[A-Za-z][a-z]+"
 
   # --- Pattern G: sentence-initial bare cardinal subject ("Eight repos seed
   # the list," "Two options exist"). The broad companion to Patterns A and B:

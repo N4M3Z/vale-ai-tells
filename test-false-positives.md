@@ -1737,3 +1737,11 @@ Match **red** with **green** after running `echo **sample**`.
 ```markdown
 The example has **one**, **two**, and **three** markers.
 ```
+
+The copper pin has no slot. It fits inside the ring.
+
+The beam supports the south end of the roof.
+
+An essential nutrient enters the seed through its roots.
+
+Check **copper** and **tin** before assembly.

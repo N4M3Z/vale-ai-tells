@@ -14,7 +14,7 @@ Look for `ai-tells.OverusedVocabulary` on `robust` in the first result. A config
 
 ## Optional rules
 
-For a pack version that supplies the optional interface rule, add the setting in the matching file section. Display warnings to see its findings.
+Add `ai-tells-experimental` to `Packages` and run `vale sync` to install the optional interface rule. Then add the setting in the matching file section. Display warnings to see its findings.
 
 ```ini
 ai-tells-opt-in.InterfaceNarration = YES

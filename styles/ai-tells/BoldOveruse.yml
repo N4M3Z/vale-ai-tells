@@ -11,44 +11,133 @@ script: |
   text := import("text")
   matches := []
   offset := 0
-  count := 0
+  paragraph := ""
+  start := 0
+  list_label := -1
   fence := ""
-  // Use byte offsets for Vale. A blank line or a new list item starts a
-  // paragraph. Bold at the start of a list item acts as a label.
+  fence_quote := 0
+  html_end := ""
+  indented := false
+  python_names := "annotate|annotations|args|base|bases|builtins|cached|call|ceil|classcell|closure|code|complex|contains|" +
+    "defaults|del|delattr|delete|delitem|dict|dir|doc|enter|eq|exit|file|firstlineno|floor|func|future|" +
+    "ge|get|getattr|getattribute|getitem|globals|gt|hash|index|init|invert|iter|kwdefaults|" +
+    "le|len|loader|lt|main|missing|module|mro|name|ne|new|next|origin|package|path|prepare|" +
+    "pycache|qualname|reduce|repr|self|set|setattr|setitem|setstate|slots|spec|str|subclasscheck|weakref"
+  python_operators := "[ir]?(?:add|and|divmod|floordiv|lshift|matmul|mod|mul|or|pow|rshift|sub|truediv|xor)"
+  python_identifier := "^__(?:" + python_names + "|" + python_operators + ")__$"
+
+  // Keep the source bytes so Vale can locate a run across a soft break.
+  scan := func(prose, start, label) {
+    alerts := []
+    if !text.contains(prose, "**") && !text.contains(prose, "__") { return alerts }
+    // Consume inline code and escaped characters before looking for bold.
+    runs := text.re_find(`\x60\x60\x60[^\x60]*\x60\x60\x60|\x60\x60[^\x60]*\x60\x60|\x60[^\x60]*\x60|\\[^\n]|\*\*[^*\s](?:[^*]*[^*\s])?\*\*|__[^_\s](?:[^_]*[^_\s])?__`, prose, -1)
+    if runs == undefined { return alerts }
+    count := 0
+    for run in runs {
+      span := run[0]
+      underscore := text.has_prefix(span.text, "__")
+      if !underscore && !text.has_prefix(span.text, "**") { continue }
+      if underscore {
+        // Python special method and attribute names use the same delimiters.
+        if text.re_match(python_identifier, span.text) {
+          continue
+        }
+        before := prose[:span.begin]
+        after := prose[span.end:]
+        if text.re_match(`[\p{L}\p{N}]$`, before) || text.re_match(`^[\p{L}\p{N}]`, after) { continue }
+      }
+      if span.begin == label { continue }
+      count += 1
+      if count > 2 {
+        alerts = append(alerts, {begin: start + span.begin, end: start + span.end})
+      }
+    }
+    return alerts
+  }
+
   for line in text.split(scope, "\n") {
     trimmed := text.trim_space(line)
-    if trimmed == "" {
-      count = 0
+    indent := text.has_prefix(line, "    ") || text.has_prefix(line, "\t") ||
+      (text.has_prefix(line, " ") && text.re_match(`^ {1,3}\t`, line))
+    quote_depth := 0
+    if text.has_prefix(trimmed, ">") {
+      quote := text.re_find(`^([ \t]*(?:>[ \t]*)*>)[ \t]*`, line, 1)
+      if quote != undefined {
+        prefix := quote[0][1]
+        quote_depth = text.count(prefix.text, ">")
+        if quote[0][0].end > prefix.end {
+          indent = indent || text.re_match(`^(?: {4}| {0,3}\t)`, line[prefix.end+1:])
+        }
+        trimmed = text.trim_space(line[quote[0][0].end:])
+      }
+    }
+    lead := undefined
+    if trimmed != "" && text.contains("-*+0123456789", trimmed[0:1]) {
+      lead = text.re_find(`^[ \t]*(?:>[ \t]*)*(?:[-*+]|\d+[.)])[ \t]+`, line, 1)
+    }
+    content := trimmed
+    if lead != undefined { content = text.trim_space(line[lead[0][0].end:]) }
+    marker := undefined
+    if text.has_prefix(content, "\x60\x60\x60") || text.has_prefix(content, "~~~") {
+      marker = text.re_find(`^(\x60{3,}|~{3,})(.*)$`, content, 1)
+    }
+    if fence != "" && quote_depth < fence_quote {
+      fence = ""
+    }
+    boundary := trimmed == "" || text.has_prefix(trimmed, "#") || text.has_prefix(trimmed, "|")
+    if html_end != "" {
+      if text.contains(text.to_lower(trimmed), html_end) { html_end = "" }
+      boundary = true
     } else if fence != "" {
-      if text.has_prefix(trimmed, fence) && text.trim(trimmed, fence[0:1]) == "" {
-        fence = ""
-      }
-    } else if text.has_prefix(trimmed, "```") || text.has_prefix(trimmed, "~~~") {
-      marker := text.re_find("^(?:`{3,}|~{3,})", trimmed, 1)
-      fence = marker[0][0].text
-      count = 0
-    } else if text.has_prefix(trimmed, "#") || text.has_prefix(trimmed, "|") {
-      count = 0
+      if lead == undefined && quote_depth == fence_quote && marker != undefined &&
+        text.has_prefix(marker[0][1].text, fence) && marker[0][2].text == "" { fence = "" }
+      boundary = true
+    } else if indent && (indented || paragraph == "") {
+      indented = true
+      boundary = true
     } else {
-      lead := text.re_find(`^\s*(?:[-*+]|\d+[.)])\s+`, line, 1)
-      if lead != undefined {
-        count = 0
-      }
-      if text.contains(line, "**") {
-        // Consume inline code and escaped characters before looking for bold.
-        runs := text.re_find("``[^`]*``|`[^\n`]*`|\\\\.|\\*\\*[^*\\s](?:[^*]*[^*\\s])?\\*\\*", line, -1)
-        if runs != undefined {
-          for run in runs {
-            span := run[0]
-            if text.has_prefix(span.text, "**") && (lead == undefined || span.begin != lead[0][0].end) {
-              count += 1
-              if count > 2 {
-                matches = append(matches, {begin: offset + span.begin, end: offset + span.end})
-              }
-            }
+      indented = trimmed == "" && indented
+      if marker != undefined && (!text.has_prefix(content, "\x60") || !text.contains(marker[0][2].text, "\x60")) {
+        fence = marker[0][1].text
+        fence_quote = quote_depth
+        boundary = true
+      } else if text.has_prefix(trimmed, "<") {
+        // Markdown emphasis delimiters are literal in raw HTML blocks.
+        lower := text.to_lower(trimmed)
+        tag := text.re_find(`^<([a-z][a-z0-9:-]*)(?:[ \t>]|/>|$)`, lower, 1)
+        if tag != undefined {
+          name := tag[0][1].text
+          close := "</" + name + ">"
+          opaque := text.re_match(`^(?:pre|script|style|textarea)$`, name)
+          if opaque || text.contains(lower, close) || text.contains(scope[offset:], close) {
+            if !text.contains(lower, close) { html_end = close }
+            boundary = true
           }
+        } else if text.has_prefix(lower, "<!--") {
+          if !text.contains(lower, "-->") { html_end = "-->" }
+          boundary = true
+        } else if text.has_prefix(lower, "<!doctype") {
+          boundary = true
         }
       }
     }
+    if boundary || lead != undefined {
+      if paragraph != "" {
+        for alert in scan(paragraph, start, list_label) { matches = append(matches, alert) }
+      }
+      paragraph = ""
+      list_label = -1
+    }
+    if !boundary {
+      if paragraph == "" {
+        start = offset
+        if lead != undefined { list_label = lead[0][0].end }
+      }
+      paragraph += line + "\n"
+    }
     offset += len(line) + 1
+  }
+  if paragraph != "" {
+    for alert in scan(paragraph, start, list_label) { matches = append(matches, alert) }
   }

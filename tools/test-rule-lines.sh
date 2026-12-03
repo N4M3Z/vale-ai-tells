@@ -24,7 +24,7 @@ done < test-rule-lines.tsv
 
 # Read all alerts with their source locations. Vale keeps severity and match
 # text in JSON even when --no-exit prevents alerts from setting the exit code.
-core=$(vale --no-global --config=.vale-test.ini --no-exit --output=JSON \
+core=$(vale --no-global --config=.vale-test-lines.ini --no-exit --output=JSON \
   test-document.md test-false-positives.md)
 experimental=$(vale --no-global --config=.vale-test-experimental.ini --no-exit --output=JSON \
   test-experimental*.md test-experimental*.html test-experimental*.txt)
@@ -34,7 +34,8 @@ opt_out="$scratch/opt-out.ini"
 # Keep the style path absolute when the configuration is in the system temporary folder.
 printf 'StylesPath = %s/styles\n' "$(pwd -P)" > "$opt_out"
 sed '/^ai-tells-opt-in\.InterfaceNarration = YES$/d; /^StylesPath = /d' .vale-test-experimental.ini >> "$opt_out"
-default=$(vale --no-global --config="$opt_out" --no-exit --output=JSON test-experimental.md)
+default=$(vale --no-global --config="$opt_out" --no-exit --output=JSON \
+  test-experimental.md test-experimental-package.md)
 jq -e '[.[][]? | select(.Check == "ai-tells-opt-in.InterfaceNarration")] | length == 0' \
   <<< "$default" > /dev/null
 echo "InterfaceNarration is off with the experimental style alone."
@@ -88,7 +89,7 @@ while IFS= read -r selector; do
     git archive "$revision" styles | tar -xf - -C "$scratch/$selector"
     styles="$scratch/$selector/styles"
   fi
-  for config in .vale-test.ini .vale-test-experimental.ini; do
+  for config in .vale-test-lines.ini .vale-test-experimental.ini; do
     printf 'StylesPath = %s\n' "$styles" > "$scratch/$config"
     while IFS= read -r line || [[ -n "$line" ]]; do
       if [[ "$line" == "StylesPath = "* ]]; then continue; fi
@@ -99,7 +100,7 @@ while IFS= read -r selector; do
       printf '%s\n' "$line"
     done < "$config" >> "$scratch/$config"
   done
-  base_core=$(vale --no-global --config="$scratch/.vale-test.ini" --no-exit --output=JSON \
+  base_core=$(vale --no-global --config="$scratch/.vale-test-lines.ini" --no-exit --output=JSON \
     test-document.md test-false-positives.md)
   base_experimental=$(vale --no-global --config="$scratch/.vale-test-experimental.ini" --no-exit --output=JSON \
     test-experimental*.md test-experimental*.html test-experimental*.txt)
@@ -108,22 +109,24 @@ while IFS= read -r selector; do
 done < <(jq -Rr 'split("\t") | select(.[0] == "clean") | .[6] | if . == null or . == "" then "pr-base" else . end' "$assertions" | sort -u)
 
 jq -er -n --slurpfile cases /dev/stdin --slurpfile baselines "$baselines" '
-  def has_hit($alerts; $file; $rule; $first; $last; $match):
+  def has_hit($alerts; $file; $rule; $first; $last; $match; $severity; $message):
     any($alerts[$file][]?;
       select(.Check == $rule and .Line >= ($first | tonumber) and .Line <= ($last | tonumber)) |
-      ($match == null or $match == "" or .Match == $match));
+      ($match == null or $match == "" or .Match == ($match | gsub("\\\\n"; "\n"))) and
+      ($severity == null or $severity == "" or .Severity == $severity) and
+      ($message == null or $message == "" or (.Message | contains($message))));
   def baseline_key: if . == null or . == "" then "pr-base" else . end;
   ($cases[0] + $cases[1]) as $candidate |
   ($baselines | add) as $base |
   $cases[2] | split("\n") | map(select(length > 0 and (startswith("#") | not)) | split("\t")) |
-  map(. as [$mode, $file, $rule, $first, $last, $match, $selector] |
+  map(. as [$mode, $file, $rule, $first, $last, $match, $selector, $severity, $message] |
     "\($file):\($first)-\($last) \($rule) \($match // "")" as $location |
     if $mode != "fire" and $mode != "clean" and $mode != "quiet" then
       "FAIL (unknown mode \($mode)): \($location)"
-    elif has_hit($candidate; $file; $rule; $first; $last; $match) != ($mode == "fire") then
+    elif has_hit($candidate; $file; $rule; $first; $last; $match; $severity; $message) != ($mode == "fire") then
       "FAIL (\($mode)): \($location)"
     elif $mode == "clean" and
-        (has_hit($base[$selector | baseline_key]; $file; $rule; $first; $last; $match) | not) then
+        (has_hit($base[$selector | baseline_key]; $file; $rule; $first; $last; $match; $severity; $message) | not) then
       "FAIL (clean has no baseline alert): \($location)"
     else empty end) as $failures |
   if ($failures | length) > 0 then ($failures | join("\n") + "\n") | halt_error(1)

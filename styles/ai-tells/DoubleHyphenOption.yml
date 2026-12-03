@@ -7,4 +7,4 @@ message: "AI punctuation: '%s'. Put the command option in backticks."
 level: warning
 nonword: true
 tokens:
-  - "(?=(?<!\\S)--[A-Za-z0-9]+[-.=][A-Za-z0-9][A-Za-z0-9.=-]*(?=\\s|[.,;:!?)]|$))--"
+  - "(?=(?<!\\S)--[A-Za-z0-9]+(?:[-.=][A-Za-z0-9][A-Za-z0-9.=-]*|(?:[-.][A-Za-z0-9][A-Za-z0-9.-]*)?=[A-Za-z0-9.~_-]*/[A-Za-z0-9./~=_+%-]*)(?=\\s|[.,;:!?)]|$))--"

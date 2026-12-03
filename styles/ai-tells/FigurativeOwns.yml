@@ -82,8 +82,8 @@ tokens:
   # owns three tables," "the pass owns one table," "the grading pass owns
   # where the signal applies"). One token takes a pronoun or relative
   # subject and the other a determiner-fronted one.
-  - "\\b(?:it|they|which|that|this|who|each|every|one|both) (?:[a-z]+ )?owns? (?:one|two|three|four|five|several|many|multiple|some|both|all|every|each|zero|just|only|where|what|which|how|whether|[a-z]+s)\\b"
-  - "\\b(?:a|an|the|this|that|these|those|each|every|its|their|both|all|one|any|some|no) (?:[a-z'-]+ )?[a-z]+ owns (?:one|two|three|four|five|several|many|multiple|some|both|all|every|each|zero|just|only|where|what|which|how|whether|[a-z]+s)\\b"
+  - "\\b(?:it|they|which|that|this|who|each|every|one|both) (?:[a-z]+ )?(?!(?<=\\b(?:root|(?:the|a|an|this|that|each|every|its|their) (?:service )?user|(?:uid|gid) [0-9]+) )owns (?:a|an|the|this|that|its|their|each|every) (?:[a-z]+ )?(?:files?|director(?:y|ies)|folders?|symlinks?|inodes?|mounts?|tmpfs)\\b(?=\\s*(?:[,.;!?]|$)|\\s+(?:where|which|that|under|in|on|at|for|before|after)\\b))owns? (?:one|two|three|four|five|several|many|multiple|some|both|all|every|each|zero|just|only|where|what|which|how|whether|[a-z]+s)\\b"
+  - "\\b(?:a|an|the|this|that|these|those|each|every|its|their|both|all|one|any|some|no) (?:[a-z'-]+ )?[a-z]+ (?!(?<=\\b(?:root|(?:the|a|an|this|that|each|every|its|their) (?:service )?user|(?:uid|gid) [0-9]+) )owns (?:a|an|the|this|that|its|their|each|every) (?:[a-z]+ )?(?:files?|director(?:y|ies)|folders?|symlinks?|inodes?|mounts?|tmpfs)\\b(?=\\s*(?:[,.;!?]|$)|\\s+(?:where|which|that|under|in|on|at|for|before|after)\\b))owns (?:one|two|three|four|five|several|many|multiple|some|both|all|every|each|zero|just|only|where|what|which|how|whether|[a-z]+s)\\b"
 
   # --- The bare "own" after a relative pronoun or plural subject ("the
   # docs that own the decision cut," "they own three tables"). No modifier
