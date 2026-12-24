@@ -3,6 +3,30 @@ extends: existence
 message: "AI tricolon: '%s'. Exactly three parallel verbs in series. Restructure or vary the count."
 level: error
 nonword: true
+# An item must be able to open with a verb. The tokens accept any word there,
+# so an article, a preposition, a number or a question word passed as one:
+# "the binary, the deployed runes, or the rendered output" and "if the check
+# fails, the hook stops, and the branch stays." Each exception reads the match
+# from its first character (\A), because a lookbehind that scans back from
+# every word makes Vale take minutes on a long file. An exception can only
+# remove an alert. A bare noun list after a colon ("command filters, meta
+# commands, and harness integrations") still fires, because only a
+# part-of-speech tag tells it from a verb list.
+#
+# Vale 3.18, seven cached text files and 999 Markdown sources: 7,762 alerts
+# before, 1,614 after, 0 added. None of 60 sampled removals held three
+# parallel verbs: "can be an interface, a type parameter, or a concrete
+# type," "we send a RST_STREAM, we bundle it with a PING frame, unless a
+# PING is already in flight." Known trade: "read the plan, never skip a
+# step, and sign it" is a verb series and no longer fires.
+exceptions:
+  # --- The first item after a colon.
+  - "(?<=\\A: )(?i:a|an|the|this|that|these|those|its|their|his|her|our|your|my|no|not|never|nor|one|two|three|four|each|every|any|some|all|both|either|neither|most|more|which|who|whose|what|when|where|why|how|whether|if|unless|because|since|although|though|while|once|so|but|as|at|by|for|from|in|into|of|on|onto|over|per|than|under|until|via|with|without|within|after|before|during|about|between|through|like|including|such|especially|rather|instead)\\b"
+  # --- The second or the third item. The subject-verb tokens at the end of
+  # this file start on "the" and expect an article there, so they stay out.
+  - "(?:(?<=\\A: )|\\A(?![Tt]he ))[^,]+, (?:[^,]+, )?(?:and |or )?(?i:a|an|the|this|that|these|those|its|their|his|her|our|your|my|no|not|never|nor|one|two|three|four|each|every|any|some|all|both|either|neither|most|more|which|who|whose|what|when|where|why|how|whether|if|unless|because|since|although|though|while|once|so|but|as|at|by|for|from|in|into|of|on|onto|over|per|than|under|until|via|with|without|within|after|before|during|about|between|through|like|including|such|especially|rather|instead|it|they|we|you|he|she|i|there)\\b"
+  # --- A colon or a semicolon inside the first two items starts a new clause.
+  - "(?:(?<=\\A: )|\\A)[^,:;]*(?:, [^,:;]*)?[:;]\\s+\\w+"
 tokens:
   # ==========================================================================
   # Verb tricolons: three parallel verb phrases in a comma series.

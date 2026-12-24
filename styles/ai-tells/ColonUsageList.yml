@@ -1,0 +1,17 @@
+---
+extends: existence
+message: "AI punctuation: '%s'. Lowercase the word after the colon unless it is a proper noun."
+level: error
+nonword: true
+# The list half of ColonUsage. The first colon of a list item ends a label
+# ("- `delta`: Difference in points", "- **Path:** Where the file is"), and
+# the capital starts the entry. Go, Rust and Python documentation write list
+# items that way. A colon after the first sentence of the item is the "Label:
+# Sentence" construction again, so it still fires.
+#
+# Vale 3.18, seven cached text files and 999 Markdown sources: the two rules
+# report 6,074 alerts where ColonUsage alone reported 6,997, 0 added. Known
+# trade: "- The takeaway: Always test." is a list item and no longer fires.
+scope: list
+tokens:
+  - "(?<!:[^ ]+?)(?<!^(?:[^.!?:]|[.!?](?!\\s))*):\\s(?!I\\b)[A-Z][a-z]*\\b"

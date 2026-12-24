@@ -12,11 +12,26 @@ ignorecase: true
 # gate") is aggressive by design and will also catch a literal "coffee, no
 # sugar," so disable this rule for terse spec lists where that is intended.
 # "No longer" and "no sooner" are temporal adverbs, a different construction.
+#
+# The single fragment also matched a main clause after an opener. Vale 3.18,
+# seven cached text files and 999 Markdown sources: 280 alerts before, 103
+# after, 2 moved to ContrastiveNegationList, 0 added. The 175 removals are
+# main clauses ("After Stop, no more ticks will be sent"), idioms ("no
+# matter how it is done") and spans that ran past a bracket or a blank line.
 exceptions:
   - "no longer"
   - "no sooner"
+  # A main clause is no fragment: "If cpu is out of bounds, no action is
+  # taken." A finite verb outside a dependent clause marks it. "No need to
+  # configure" stays an alert, because "need" is the noun there.
+  - "(?<=\\A, )no (?:(?!\\b(?:that|which|who|because|since|if|when|where|unless|need)\\b)[^,])+?\\b(?i:is|are|was|were|will|would|can|could|may|might|must|shall|should|has|have|had|does|do|did|needs?|exists?|applies|apply|remains?|occurs?|happens?|appears?)"
+  # A quantity or an idiom negates no noun: "no more than size bytes."
+  - "(?<=\\A, )no (?i:more|less|fewer|later|earlier|matter|doubt|one|such|wonder)"
 tokens:
-  # Stacked: "no X, no Y[, no Z]"
-  - "\\bno [^,.;:!?]{2,}, no [^.!?]+"
+  # Stacked: "no X, no Y[, no Z]". The lookbehind leaves a list after a colon or
+  # a semicolon to ContrastiveNegationList, because it often states a limit.
+  - "\\bno (?<![:;] (?:no [^,.;:!?]+, (?:and |or )?)*no )[^,.;:!?]{2,}, no [^.!?]+"
   # Single clause-final fragment: "..., no <noun phrase>."
-  - ", no [a-z][^.!?,;:]*[.!?]"
+  # A closing bracket ends the clause, and so does a blank line: "(heading
+  # depth, no skipped levels) and the pipeline" holds no clause-final fragment.
+  - ", no (?<![:;] (?:no [^,.;:!?]+, (?:and |or )?)*no )[a-z](?:[^.!?,;:()\\n]|\\n(?!\\n)|\\([^()]*\\))*\\)?[.!?]"

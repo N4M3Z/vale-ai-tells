@@ -42,3 +42,7 @@ The inspector sees no
 cracks in the flange.
 
 Call __iter__, __next__, and __len__ on the sample.
+
+Send the form without personal data: no names, no dates, no places.
+
+The brief sets one limit; no names, no dates.

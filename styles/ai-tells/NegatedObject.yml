@@ -149,4 +149,4 @@ tokens:
   # elements to flush," and the seeing verb six times, each the
   # construction itself, so they join the list on the maintainer's call.
   # The same lookahead drops the degree and idiom phrases.
-  - "\\b(?:finds?|found|finding|sees?|saw|seeing) no (?!(?:one|matter|more|less|fewer|longer|sooner|later|earlier|better|worse|faster|slower|higher|lower|further|deeper|closer|harder|easier|doubt|way|point|reason|need|end)\\b)[a-z]"
+  - "\\b(?:finds?|found|finding|sees?|saw|seeing) no (?!(?:one|matter|more|less|fewer|longer|sooner|later|earlier|better|worse|faster|slower|higher|lower|further|deeper|closer|harder|easier|doubt|way|point|reason|need|end)\\b)[a-z][-a-z]*\\b"
