@@ -1747,3 +1747,27 @@ An essential nutrient enters the seed through its roots.
 Check **copper** and **tin** before assembly.
 
 The crate is not a dependency. This is a public holiday.
+
+## Literal readings that should NOT trigger
+
+Check the candidate: the binary, the deployed files, or the printed page.
+
+You may push to a branch, after the checks pass, with the guarded command.
+
+When you notice a gap, or a result without a test, say so.
+
+- **Path**: Where the file is.
+- `delta`: Difference in points.
+- Level 0: Read access only.
+
+After the stop, no more ticks arrive.
+
+If the gauge is out of range, no action is taken.
+
+Check the fields (heading depth, no skipped levels) and the links.
+
+Send the form without personal data: no names, no dates, no places.
+
+Some valves, for example the red one, turn left.
+
+The implementation reads one file.

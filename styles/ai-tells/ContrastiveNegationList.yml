@@ -1,0 +1,12 @@
+---
+extends: existence
+message: "AI negated list: '%s'. Keep it if each item excludes a real thing. Otherwise state the positive directly."
+level: warning
+nonword: true
+ignorecase: true
+# The stacked half of ContrastiveNegation after a colon or a semicolon. The
+# same words sell ("The setup is simple: no config, no servers") and set a
+# limit ("The report stays anonymous: no names, no places"), and only a reader
+# can tell which. Deleting the second kind drops a rule from the text.
+tokens:
+  - "(?<=[:;] )no [^,.;:!?]{2,}, no [^.!?]+"

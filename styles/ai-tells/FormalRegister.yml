@@ -4,6 +4,8 @@
 # The software exception can hide “hook” in a script for a performance.
 # The hook exception needs a determiner and a software location.
 # The location exception can hide a lesson hook in a history class.
+# "Implementation" stays out. The noun is a term for a phase or a body of code
+# ("a pure Python implementation"), with 5,244 hits in the pre-LLM corpora.
 extends: existence
 message: "AI formalism: '%s'. Use a plainer everyday word (e.g., 'use', 'help', 'start')."
 level: error
@@ -24,7 +26,6 @@ tokens:
   - 'implement(?![ \t]+(?:a|an|the)[ \t]+hook\b(?=[ \t]+in[ \t]+(?:a|an|the)[ \t]+(?:[\w-]+[ \t]+)?(?:script|file|module|plugin|function|class)\b))'
   - 'implements(?![ \t]+(?:a|an|the)[ \t]+hook\b(?=[ \t]+in[ \t]+(?:a|an|the)[ \t]+(?:[\w-]+[ \t]+)?(?:script|file|module|plugin|function|class)\b))'
   - 'implementing(?![ \t]+(?:a|an|the)[ \t]+hook\b(?=[ \t]+in[ \t]+(?:a|an|the)[ \t]+(?:[\w-]+[ \t]+)?(?:script|file|module|plugin|function|class)\b))'
-  - implementation
   - commence
   - commences
   - commencing

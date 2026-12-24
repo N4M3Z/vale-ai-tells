@@ -3553,3 +3553,11 @@ Check **nipples**, **gaskets**, and
 The repair is multifaceted in practice.
 
 This multifaceted issue calls for a new latch.
+
+- The crew sealed the joint. The result: Water stays out.
+
+The scan finds no leaks in the pipe.
+
+The tool offers a fast start, no heavy setup.
+
+The rule is short: read the plan, mark the pipe, and cut the end.

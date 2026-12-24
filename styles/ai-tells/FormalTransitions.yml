@@ -3,6 +3,8 @@ extends: existence
 message: "AI transition: '%s'. Delete it, or use a simpler connector like 'and', 'but', or 'so'."
 level: error
 ignorecase: true
+# "For example" stays out. It opens an example in ordinary English, and the
+# message has no simpler word for it: 4,782 hits in the pre-LLM corpora.
 tokens:
   - Moreover
   - Furthermore
@@ -26,7 +28,6 @@ tokens:
   - By contrast
   - As a result
   - For instance
-  - For example
   - In particular
   # Pure degree/manner adverbs flag only as sentence-initial transitions with a
   # trailing comma; mid-sentence senses ("runs significantly faster",

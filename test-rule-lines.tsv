@@ -190,3 +190,21 @@ fire	test-experimental-fence-containers.md	ai-tells-experimental.ParagraphLength
 fire	test-experimental-fence-containers.md	ai-tells-experimental.TransitionRepetition	25	25			warning
 quiet	test-experimental-fence-containers.md	ai-tells.BoldOveruse	26	26
 fire	test-experimental-fence-containers.md	ai-tells.BoldOveruse	27	27	**tin**		warning
+clean	test-false-positives.md	ai-tells.VerbTricolon	1753	1753		0f8ed397b8148b26e61ad6eb0589cd6583d95707
+clean	test-false-positives.md	ai-tells.VerbTricolon	1755	1755		0f8ed397b8148b26e61ad6eb0589cd6583d95707
+clean	test-false-positives.md	ai-tells.VerbTricolon	1757	1757		0f8ed397b8148b26e61ad6eb0589cd6583d95707
+clean	test-false-positives.md	ai-tells.ColonUsage	1759	1759		0f8ed397b8148b26e61ad6eb0589cd6583d95707
+clean	test-false-positives.md	ai-tells.ColonUsage	1760	1760		0f8ed397b8148b26e61ad6eb0589cd6583d95707
+clean	test-false-positives.md	ai-tells.ColonUsage	1761	1761		0f8ed397b8148b26e61ad6eb0589cd6583d95707
+clean	test-false-positives.md	ai-tells.ContrastiveNegation	1763	1763		0f8ed397b8148b26e61ad6eb0589cd6583d95707
+clean	test-false-positives.md	ai-tells.ContrastiveNegation	1765	1765		0f8ed397b8148b26e61ad6eb0589cd6583d95707
+clean	test-false-positives.md	ai-tells.ContrastiveNegation	1767	1767		0f8ed397b8148b26e61ad6eb0589cd6583d95707
+clean	test-false-positives.md	ai-tells.ContrastiveNegation	1769	1769		0f8ed397b8148b26e61ad6eb0589cd6583d95707
+clean	test-false-positives.md	ai-tells.FormalTransitions	1771	1771		0f8ed397b8148b26e61ad6eb0589cd6583d95707
+clean	test-false-positives.md	ai-tells.FormalRegister	1773	1773		0f8ed397b8148b26e61ad6eb0589cd6583d95707
+fire	test-document.md	ai-tells.ColonUsageList	3557	3557	: Water		error
+fire	test-document.md	ai-tells.NegatedObject	3559	3559	finds no leaks		error
+fire	test-document.md	ai-tells.ContrastiveNegation	3561	3561	, no heavy setup.		error
+fire	test-document.md	ai-tells.VerbTricolon	3563	3563			error
+fire	test-experimental-warning-tier.md	ai-tells.ContrastiveNegationList	46	46	no names, no dates, no places		warning
+quiet	test-experimental-warning-tier.md	ai-tells.ContrastiveNegation	48	48
